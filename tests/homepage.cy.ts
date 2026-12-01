@@ -4,7 +4,7 @@ describe("Homepage Tests", () => {
   });
 
   it("homepage loads and displays title", () => {
-    cy.contains("h1", "Welcome to the HammerHAI data platform").should(
+    cy.contains("h1", "Welcome to the HammerHAI Data Lab").should(
       "be.visible",
     );
   });

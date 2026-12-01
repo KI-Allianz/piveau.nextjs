@@ -68,7 +68,7 @@ export const HammerTheme: ProjectTheme = {
     translations: {
       de: undefined,
       en: {
-        title: "Welcome to the HammerHAI data platform",
+        title: "Welcome to the HammerHAI Data Lab",
         hammerhai: "HammerHAI",
       },
     },
