@@ -150,7 +150,7 @@ export function FileUpload({ namePrefix }: FileUploadProps) {
     <Field>
       <FieldLabel>File</FieldLabel>
       <FieldDescription>
-        The file is uploaded to the data platform and linked as the download
+        The file is uploaded to the Data Lab and linked as the download
         URL.
       </FieldDescription>
 

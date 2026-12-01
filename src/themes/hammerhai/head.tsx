@@ -16,7 +16,7 @@ export const headElements: React.ReactNode[] = [
       name="msapplication-TileImage"
       content="themes/hammerhai/favicon-270x270.png"
     ></meta>
-    <title>Hammerhai data platform</title>
-    <meta name="description" content="Hammerhai data platform" />
+    <title>Hammerhai Data Lab</title>
+    <meta name="description" content="Hammerhai Data Lab" />
   </Fragment>,
 ];
