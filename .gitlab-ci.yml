@@ -110,6 +110,7 @@ trigger-deploy:
         -H "Content-Type: application/json" \
         -H "X-Webhook-Token: ${TARGET_SECRET}" \
         -H "X-Deploy-Env: ${CI_COMMIT_BRANCH}" \
+        -H "X-Deploy-Service: catalog-frontend" \
         --data '{}' \
         "https://${TARGET_IP}/hooks/redeploy-app"
   rules:
