@@ -5,7 +5,6 @@ pkgs.mkShell {
   nativeBuildInputs = with pkgs; [ 
     # nodejs_24
     pnpm
-    cypress 
   ];
 
   # Essential for Cypress to find graphics drivers on NixOS
@@ -18,8 +17,9 @@ pkgs.mkShell {
   ];
 
   shellHook = ''
-    export CYPRESS_RUN_BINARY="${pkgs.cypress}/bin/Cypress"
-    export CYPRESS_INSTALL_BINARY=0
+    # Cypress is installed by pnpm (see package.json) and ships its own binary.
+    # Keep those settings out of the shell so the package version and the
+    # binary version cannot drift apart.
 
     # This usually relates to X11/Wayland communication
     export QT_X11_NO_MITSHM=1
