@@ -2,7 +2,7 @@
 
 import { format } from "date-fns";
 
-import { Dataset, formatByteSize, UrlCollection } from "@/lib/utils";
+import { Dataset, formatByteSize } from "@/lib/utils";
 import { useLocale } from "@/hooks/useLocale";
 
 import {
@@ -15,7 +15,6 @@ import {
 import HtmlSnippet from "@/components/HTMLSnippet";
 import { ExpandableClamp } from "@/components/ExpandableClamp";
 import { DistributionDownloadButton } from "@/components/distributions/DistributionDownloadButton";
-import { DistributionLinkedDataButton } from "@/components/distributions/DistributionLinkedDataButton";
 import { DistributionLicense } from "@/components/distributions/DistributionLicense";
 
 interface Props {
@@ -79,7 +78,6 @@ export default function DistributionCard({ distribution }: Props) {
             access_urls={distribution.access_url}
             download_urls={distribution.download_url}
           />
-          <DistributionLinkedDataButton id={distribution.id} />
         </div>
       </div>
     </Card>
