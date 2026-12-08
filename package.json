@@ -46,7 +46,7 @@
     "leaflet": "^1.9.4",
     "leaflet-defaulticon-compatibility": "^0.1.2",
     "lucide-react": "^1.88.0",
-    "motion": "^12.40.0",
+    "motion": "^15.0.1",
     "n3": "^2.13.12",
     "next": "16.5.0",
     "next-auth": "^4.24.15",
