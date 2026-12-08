@@ -15,16 +15,13 @@ import { useRouter } from "next/navigation";
 
 interface Props {
   id: string;
+  baseUrl: string;
 }
 
-export default function ModelDetails({ id }: Props) {
+export default function ModelDetails({ id, baseUrl }: Props) {
   const { locale, translations } = useLocale();
   const router = useRouter();
   const { data, error } = trpc.model.get.useQuery({ id });
-  const baseUrl =
-    window.location.origin ||
-    process.env.NEXT_PUBLIC_AUTH_URL ||
-    "http://localhost:3000";
 
   useEffect(() => {
     if (error?.data?.httpStatus === 401 || error?.data?.httpStatus === 403) {

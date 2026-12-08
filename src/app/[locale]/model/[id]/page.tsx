@@ -7,6 +7,7 @@ import { dataTypes, pickBestDataType } from "@/lib/content";
 import ModelDetails from "@/components/dataset/ModelDetails";
 import Header from "@/components/header/Header";
 import Footer from "@/components/Footer";
+import { getRequestBaseUrl } from "@/lib/request-url";
 
 interface Props {
   params: Promise<{ id: string; locale: supportedLocales }>;
@@ -29,7 +30,7 @@ export default async function ModelPage({ params }: Props) {
   return (
     <div className="bg-background w-full max-w-[1920px] mx-auto shadow-[0_0_12px_rgba(0,0,0,0.17)]">
       <Header />
-      <ModelDetails id={id} />
+      <ModelDetails id={id} baseUrl={getRequestBaseUrl(headers)} />
       <Footer />
     </div>
   );

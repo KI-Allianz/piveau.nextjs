@@ -2,7 +2,7 @@
 
 import DatasetDetailsHeader from "./DatasetDetailsHeader";
 import DatasetDetailsDistributions from "./DatasetDetailsDistributions";
-import MapComponent from "@/components/MapComponent";
+import MapComponentClient from "./MapComponentClient";
 import {
   Accordion,
   AccordionContent,
@@ -19,18 +19,15 @@ import { AUTH_DISABLED } from "@/lib/auth-config";
 
 interface Props {
   id: string;
+  baseUrl: string;
 }
 
-export default function DatasetDetails({ id }: Props) {
+export default function DatasetDetails({ id, baseUrl }: Props) {
   const { locale, translations } = useLocale();
   const router = useRouter();
   const { status } = useSession();
   const { data, error } = trpc.dataset.get.useQuery({ id });
   const isAuhtenticated = !AUTH_DISABLED && status === "authenticated";
-  const baseUrl =
-    window.location.origin ||
-    process.env.NEXT_PUBLIC_AUTH_URL ||
-    "http://localhost:3000";
 
   useEffect(() => {
     if (error?.data?.httpStatus === 401 || error?.data?.httpStatus === 403) {
@@ -81,7 +78,7 @@ export default function DatasetDetails({ id }: Props) {
               {translations.dataset.map.title}
             </AccordionTrigger>
             <AccordionContent className="text-muted-foreground pb-2">
-              <MapComponent geoJsonData={data.spatial} />
+              <MapComponentClient geoJsonData={data.spatial} />
             </AccordionContent>
           </AccordionItem>
         )}
