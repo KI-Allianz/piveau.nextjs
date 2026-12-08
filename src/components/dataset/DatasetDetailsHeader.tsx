@@ -52,7 +52,7 @@ export default function DatasetDetailsHeader({
           <DatasetDetailsFavouriteButton dataset={data} />
           <ExampleCodePopover
             isLoading={!data}
-            url={getCleanUrl(`${baseUrl}/de/${type}/${data?.id}`)}
+            url={getCleanUrl(`${baseUrl}/${locale}/${type}/${data?.id}`)}
             customParser={
               isAiModel
                 ? extractParserRepository(translateDict, data)
