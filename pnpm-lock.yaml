@@ -120,8 +120,8 @@ importers:
         specifier: ^12.40.0
         version: 12.43.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       n3:
-        specifier: ^1.26.0
-        version: 1.26.0
+        specifier: ^2.13.12
+        version: 2.13.12
       next:
         specifier: 16.5.0
         version: 16.5.0(@babel/core@7.29.17(supports-color@8.1.1))(@types/node@22.20.7)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -135,8 +135,8 @@ importers:
         specifier: ^1.8.3
         version: 1.8.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       rdf-parse:
-        specifier: ^4.0.0
-        version: 4.0.0
+        specifier: ^5.0.0
+        version: 5.0.0
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -298,84 +298,90 @@ packages:
     resolution: {integrity: sha512-qUt0QNJjvg4s1zk+AuLM6s/zcsQ8MvGn7+1f0vPuxvpCYa08YtTryuDInngbEyW5fNGGYe2znKt61RMGd5HnXg==}
     engines: {'0': node >= 0.2.0}
 
-  '@comunica/actor-abstract-mediatyped@4.5.0':
-    resolution: {integrity: sha512-KbLuhbTcfAQHJeLo3CDDdffCZdfA1qDu15XIdW+7P03UpUp9xMw4p1G0kYtoXwj9KzWguY704TUtpJVBO1GOnw==}
+  '@comunica/actor-abstract-mediatyped@5.5.1':
+    resolution: {integrity: sha512-bFnOfQ4/bccIYlFcxmj3XF90c24S1DkSzOkF6pPriB2lfelCUQrHhvgXgOKuO6m+hxsWJuhA7OW8GTYeapUtOw==}
 
-  '@comunica/actor-abstract-parse@4.5.0':
-    resolution: {integrity: sha512-THNdQsJ58HtkyeW9ghVyLrYEQfSPNfmVAJTDSqOxIujjCdimPbzS2LBXoDdw13GuxWWOATssbm1LwXDlX0xMIQ==}
+  '@comunica/actor-abstract-parse@5.5.1':
+    resolution: {integrity: sha512-6RRMdYkO/467sVQoJjd4kZILs1WWlgWoj5qHj0rHZonw4Dpz/mTRWFPWkQLRXkBLkD/YUpiTjdOEiRM4/KsN1w==}
 
-  '@comunica/actor-http-fetch@4.5.0':
-    resolution: {integrity: sha512-rhPBWOWe0tGDgwXbRgURwiGcbw1KY58oMByT7MVi5SLMpiK1Tjjb6KoMz5SOkZWsD1z6JY65J/VLxKFSj37ogQ==}
+  '@comunica/actor-http-fetch@5.5.1':
+    resolution: {integrity: sha512-HPlrC7LGEjNbxBHYjmnJ7gffjcjDUesmUhsSnXbTa46SB6DTBX9cpD7KTbN67Cv7g2Sr5w1eTY/y2QzrenTirA==}
 
-  '@comunica/actor-http-proxy@4.5.0':
-    resolution: {integrity: sha512-M5UQ+/IqXFNXLu9qSFNeeph/vaP349HQozqZzOY+HTO4TNWSIcB/XO6HgE3SC7r4G+KV+s9WbHwQO/8PxshBPQ==}
+  '@comunica/actor-http-proxy@5.5.1':
+    resolution: {integrity: sha512-mX+piiL6UtqLSSMLw4cfNe5Q82rHAlbKvZIINWlCKTihvu4kzsYoF9E3X4k8M7DmmcaTGEc3xv5NbT6T7AsUoA==}
 
-  '@comunica/actor-rdf-parse-html-microdata@4.5.0':
-    resolution: {integrity: sha512-wxoXLS0nxV4ZqJEsx+zdZLjkRxZPFo+bXt+0fVEuDdBwL5WaJ6WPEL3fqbiH3QuaTu08k9klnsg2L1ncCeHhGg==}
+  '@comunica/actor-rdf-parse-html-microdata@5.5.1':
+    resolution: {integrity: sha512-pxLoUWrLJWbrj46/JX5meFZelwG73K++RExfhHsnaLkKNFcbASZuSRx4ictU7uJif+Ed0TrccU6fu+8RZQ7oUA==}
 
-  '@comunica/actor-rdf-parse-html-rdfa@4.5.0':
-    resolution: {integrity: sha512-o39tqHXAvKHnsa82Zm5FIbDRj+CSN46Nxj19TBSpCIsRlv5wJ9NpD6yxd7nGr1ovS5/5Ky7vDSdLcJ0MnJaNSQ==}
+  '@comunica/actor-rdf-parse-html-rdfa@5.5.1':
+    resolution: {integrity: sha512-xhrDRCS0JGiTzKDxKqhQF0CfWsMErVO33EwGDdRXIp3OQN2Gz2w8tMi/jPeG3gXKvMtOcbHeU/dXLaCJa3wNwg==}
 
-  '@comunica/actor-rdf-parse-html-script@4.5.0':
-    resolution: {integrity: sha512-eobWYbV4w7o/NK+6GMVkcaoGEQbTq2RmDDN63J1I/U0sTSQX0qvtLr0L4buOzGliIUttBbpsYfOc5YtJX6PP0g==}
+  '@comunica/actor-rdf-parse-html-script@5.5.1':
+    resolution: {integrity: sha512-HF2DrSUbNwTeRa3DCd5N4dYXSUKTvtWTeEPGAuz05JY8QMEXxGteEbFcnE94I4UypQ8F1tzgw2PgphI5570q1w==}
 
-  '@comunica/actor-rdf-parse-html@4.5.0':
-    resolution: {integrity: sha512-43PrAVCdHLcbJtPqZOVB9/4Zm5EDwIZrzUJhFPx7y30lzda1LmchL5aPrn5OPyrP3/AxK6U0Y9ISDZOBguOAEw==}
+  '@comunica/actor-rdf-parse-html@5.5.1':
+    resolution: {integrity: sha512-5BKzhi7Su6ZJXvs1Lz/jd7ZN9MVpHSSUM4OGw9jCMdmbzDomQPfg5avXe17PhxDUf+wvTmESte1T4Cq81RVfaA==}
 
-  '@comunica/actor-rdf-parse-jsonld@4.5.0':
-    resolution: {integrity: sha512-QuYhMRNH7oc2RjpDCUWNoZiEkwgOGgQvT+GnCZz2pd2kHuTcH3iBo5FvDTLornSVO0RVchcpWGItN9zA2dCNoQ==}
+  '@comunica/actor-rdf-parse-jsonld@5.5.1':
+    resolution: {integrity: sha512-uSWfJ0x2KyvYj5+Mx6fU25WsvY6C8M0dgu9NPyDODn4KOn6m/nwDHeO18tvV3cXWpYYvzPH9bPKhwAg6YHRKjA==}
 
-  '@comunica/actor-rdf-parse-n3@4.5.0':
-    resolution: {integrity: sha512-rERwWLr+fiFWuzWJe5Zoh0JvlaZn9DkvFGRl/5DntnDuwI91/U/p/atXBKfz/abpPAUs4hRGj5gkqmfdZg/bBQ==}
+  '@comunica/actor-rdf-parse-n3@5.5.1':
+    resolution: {integrity: sha512-jbzcL0H+R8H4Uv+J/Zdsgkl1BgraOFEjUqxc9Hu8/1bgKeourLXs6mfxmIPt5d1pV+IjU0ay6sG+P8W2lKPPDA==}
 
-  '@comunica/actor-rdf-parse-rdfxml@4.5.0':
-    resolution: {integrity: sha512-KDmXZ7w++eMO1HXaKwbkx6o5wKTtSMTCdhMGb/ewHinw4XVwesAy9nu/C5CAhi8LpCjdAxa7kf5POejBXUWd3Q==}
+  '@comunica/actor-rdf-parse-rdfxml@5.5.1':
+    resolution: {integrity: sha512-9USbLwKA2bUXSKdwL7WM5TnQSHj1yBTKAalDGY6+4KE55TwXqWc+TaAsUEKBg52Dbx5AQu1hsNN8klsb/wR7GQ==}
 
-  '@comunica/actor-rdf-parse-shaclc@4.5.0':
-    resolution: {integrity: sha512-YFYn9ml/eCfZhBTYeaYJ0Qk6HerBi0H4acZYppcMKdh/GPJklzW9LOLlEfEzYstrqwPIKZzqgoBg5yvVgbmXpA==}
+  '@comunica/actor-rdf-parse-shaclc@5.5.1':
+    resolution: {integrity: sha512-1k1DlMZLGcv89abTlhxeK4Ajc9KLg2iWenz1aVlhIexBO+NoAEU3cR7wHJjtl7MDJgpozfkgr2hx7GgEjSnshg==}
 
-  '@comunica/actor-rdf-parse-xml-rdfa@4.5.0':
-    resolution: {integrity: sha512-1uQuq3xsokT0wWf9O6d+SyuNEvGX+bgSSGBCQF9YDjc2RygiZATUdThDmh4VDUYJzUCxHb3YM1XyJ+U2Si6xpA==}
+  '@comunica/actor-rdf-parse-xml-rdfa@5.5.1':
+    resolution: {integrity: sha512-8dcOY+/ekJq6bkwgrOZ27Dp8BOjDVUfGfXYWQohamLYIqalg/1cdSk8+m0eQRkK75iIccuIQdR4sCaoxRvEnyg==}
 
-  '@comunica/bus-http@4.5.0':
-    resolution: {integrity: sha512-wWyPNNOl6shDbtibdBl/pa9OIcoEMemNIo/J4tUViXxYXZ8i1h4FZ6PqaLtAls6O+pV71mR4SKJzKEUuiZiXPg==}
+  '@comunica/bus-http-invalidate@5.5.1':
+    resolution: {integrity: sha512-EQnAlRF4ltl9AKGQ8AjZHtAx6ph6q6iqLGq5JPHkoHYq7lpbnQWHfNJPTx6CUsyEy10eW+o4/08wFMN0+edAlw==}
 
-  '@comunica/bus-init@4.5.0':
-    resolution: {integrity: sha512-9TYFLjirHDt7HPXj3eQW9KX3x5T3mZ1G/EKadL1gQxo0FAqs3y8TdicepCLhk3HY/egidlyv9WQYAPvJ+WAmAg==}
+  '@comunica/bus-http@5.5.1':
+    resolution: {integrity: sha512-yzBuk0ck1v79kXBPxhjiiMUIUl4MHHn7gGVSI2tk4aU9pSGCxw5yNhl8QIBWDqpOdHx8sH009rzqhD106eVVLg==}
 
-  '@comunica/bus-rdf-parse-html@4.5.0':
-    resolution: {integrity: sha512-yKsPuCIOLF5TXqoXXo+utZehG2diTCBnNleXrOI8Utr4Qu5rAU4oQ5+FC0UByMu5hr+g/TGm2A+IHSVzFRCUfw==}
+  '@comunica/bus-init@5.5.1':
+    resolution: {integrity: sha512-zkQG+W6jRw9ld5MWGdHSVWCY2FBVKqoHkPu1ezlA8bz1ZjiowOmTBWd9frVBMbaFCnVhSbFWf+XitbXU4XytoA==}
 
-  '@comunica/bus-rdf-parse@4.5.0':
-    resolution: {integrity: sha512-TnTS9F2GSbibuCd0Rep20C9WXU0KH0iWl2S2xycefMFrZK7noA8LeT/AHNshQlMPKejKxWME+jNsvcXgC++8zw==}
+  '@comunica/bus-rdf-parse-html@5.5.1':
+    resolution: {integrity: sha512-6Vqtg16CdmGpmcNh/DE/t3d4KToYCL66LEJ9MUn50vipVmOyYkby2gLYhi67Btv5ZffxnvunxPBlnDn5l1V1XA==}
 
-  '@comunica/config-query-sparql@4.4.0':
-    resolution: {integrity: sha512-ZVK6eqpYLNa3MRLOWjRaudgfSdraJH/oZIkc5S2doJI2ZmnHROqQUtjPs13kwkI3hGZ6MVBtLm55oz+tKj2lKA==}
+  '@comunica/bus-rdf-parse@5.5.1':
+    resolution: {integrity: sha512-WjTfOUmHgxfExzKaR6ZwilQSLquFziQLVhymzGJuoHi9kKyXFrfG6tBSHuV+ADS/133N0snmjFd7j/S/v0VXxQ==}
 
-  '@comunica/context-entries@4.5.0':
-    resolution: {integrity: sha512-mgeSYFBcpMKLq34COpy129LVHigGUgA1uEI66WXmk3mdmlAKRQNe9D/W2Q924w0FZZmIOpeLMo+s358tFsodow==}
+  '@comunica/config-query-sparql@5.5.0':
+    resolution: {integrity: sha512-SFynX19elGaVaMNNzpisVjxqV8z5SAW38iiohXG0xr9Kb0lQAae04WIQwmk+6KpiL8Yy56ABpsFByIYCa85fQA==}
 
-  '@comunica/core@4.5.0':
-    resolution: {integrity: sha512-UFHBboFaY0eESH0H8qJRIRuRfda2QduS886l2sRum/V4qhzJkMpf3zdOoZoBbRDU24PBmliWysi9TEsaPsyRwg==}
+  '@comunica/context-entries@5.5.1':
+    resolution: {integrity: sha512-wsYfOlNqpkOpCogAW9hIxspJrvudDg8R8rY3AQ/4t/rsbd7AJqfvUfgVMKdZlGs5I6G7hj78R2ykYIVOEXJqgQ==}
+
+  '@comunica/core@5.5.1':
+    resolution: {integrity: sha512-U6lp376mBqmYYb5dXu9BGO1aK08PBDStaczZFh1IlAAhQlrzgXOarjYfkKMElxdMpni7NBbIyqPJ2RU0+NLO8w==}
     engines: {node: '>=14.0'}
 
-  '@comunica/mediator-combine-pipeline@4.5.0':
-    resolution: {integrity: sha512-Z4uLxugl+Ls8oAwD0dAIQg+i1rkiXbpiFLhgv5h6nksnz9q6Nv14xItm6baivxAJ9p8XVHCOwPxW46YJBtWIoQ==}
+  '@comunica/mediator-combine-pipeline@5.5.1':
+    resolution: {integrity: sha512-+ehnbsWu1eoOkguyeHNOMRrKuahdnaplnJFwZoAzhiLmO5olWUbCsEPWjFDAz0HBqw+YLUK6wFzpA9qVy1kivQ==}
 
-  '@comunica/mediator-combine-union@4.5.0':
-    resolution: {integrity: sha512-aCoO3CiANssR8PEjad2aNuCcfhKdUFZWplTWq77cVUMVc4nsUWNleeEvN6kfOx51qdT8lFpH3b8X+S7bT8CABg==}
+  '@comunica/mediator-combine-union@5.5.1':
+    resolution: {integrity: sha512-Uy7NeNfxlj1gyx8ZkAImq6u9XEshzWqWBOp28PrsBLm4/l12G1DNp/xqawQVqZIwhjA8FtyliZUFk0n3L89Vmg==}
 
-  '@comunica/mediator-number@4.5.0':
-    resolution: {integrity: sha512-fChc4gh+gtwPOS0F5eNeDuU4Kyb2fAuppN28d1/5s+OUr5v+1Wya7yZ1zbPHYxDMWZEpJBR06eX6djcI0gKlkQ==}
+  '@comunica/mediator-number@5.5.1':
+    resolution: {integrity: sha512-R6WgnyiPnElKwjzZjK24bGMdu5VN+Nbl1Wlxnzy0HJBagPNZMVugQmzYCbWBHNq/xc68/c4pIhBEEqXkf3lCnA==}
 
-  '@comunica/mediator-race@4.5.0':
-    resolution: {integrity: sha512-eAWjQolFMOxKoKuUMmcQzxwf/ZL9ooT0/OUWv1vbVfHIQb/eqDs/h8wDqwXMgEiK5dIF9ZQYaRL2vEaLq+U3Ew==}
+  '@comunica/mediator-race@5.5.1':
+    resolution: {integrity: sha512-RMlHfeMxaRn7fmfeOAAM2moAwLpUJPL7ADolEyyKgYHAOSqGEw/VX9GnJyZN//KJJfRB+AjdAfGiLwGEf+XPtQ==}
 
-  '@comunica/mediatortype-time@4.5.0':
-    resolution: {integrity: sha512-HND+om4L0VW3VcQrLHHE4+7Nsg7soC98i7g7UqqzDkJ4fix2FnJs0i9WH4RP+oLcx+bPhBSl5mG1m44A6sV19g==}
+  '@comunica/mediatortype-time@5.5.1':
+    resolution: {integrity: sha512-gst/mepHTLsarJZ+BZRlMFds19yzxvO/iPugwrweepPsb8tyNx+mLgeN30pMFpmBNzLPdaKLN+PQIxmHnqOvIQ==}
 
-  '@comunica/types@4.5.0':
-    resolution: {integrity: sha512-XhnkspVgYilchErpSAELHRA7B4wRszDdvCkhbd52vjLrThzGUDfDoGx+56y4AeziWkxQLNug8AZbo/Q6J2vCzQ==}
+  '@comunica/types@5.5.1':
+    resolution: {integrity: sha512-m3yShCivaU/MGhPkdQn6cBnpFQKVlVLZpS0w5geeDf/1BlZzpFBcWhRLEtPt3/GWclFb4frh8iWoB7959Oz80A==}
+
+  '@comunica/utils-algebra@5.5.0':
+    resolution: {integrity: sha512-DvWz2RWu0+MNTE6tOTSjkxb2fanH9NK9VTPXK1pVJ7wRdHn00/oKmLVeZ/dBj1NgZ1bOCSNWhDRVByFeYZBvwg==}
 
   '@corvu/utils@0.4.2':
     resolution: {integrity: sha512-Ox2kYyxy7NoXdKWdHeDEjZxClwzO4SKM8plAaVwmAJPxHMqA0rLOoAsa+hBDwRLpctf+ZRnAd/ykguuJidnaTA==}
@@ -1586,9 +1592,6 @@ packages:
       react-dom:
         optional: true
 
-  '@rdfjs/types@1.1.2':
-    resolution: {integrity: sha512-wqpOJK1QCbmsGNtyzYnojPU8gRDPid2JO0Q0kMtb4j65xhCK880cnKAfEOwC+dX85VJcCByQx5zOwyyfCjDJsg==}
-
   '@rdfjs/types@2.0.1':
     resolution: {integrity: sha512-uyAzpugX7KekAXAHq26m3JlUIZJOC0uSBhpnefGV5i15bevDyyejoB7I+9MKeUrzXD8OOUI3+4FeV1wwQr5ihA==}
 
@@ -1963,6 +1966,28 @@ packages:
   '@tiptap/starter-kit@3.35.2':
     resolution: {integrity: sha512-sz/S0n/R5/C/+KEFjTKpUyxDcYFlkdCkWpVGsoLYooeBeeRdh4OSmW6eK6X8CGuB/FkmhecKncJUYGkNha3EMQ==}
 
+  '@traqula/algebra-transformations-1-1@1.5.0':
+    resolution: {integrity: sha512-uV0YoPvwKLW/9CJqBiemIB3bIJt41DaCCzYSwKFAWebpfAtQrVcOSKmfJHI3cx/gcLhPHF7bw29jUcNT81J2KQ==}
+
+  '@traqula/algebra-transformations-1-2@1.5.0':
+    resolution: {integrity: sha512-gj4TmiF/tnJYb0WWm04AK4jUYHazkyPP/oHfgrt3h4Z8h1I0dWdLOaYUcg3XmQta/Grpqv1ML5TqVKAgAgaElw==}
+
+  '@traqula/chevrotain@1.1.0':
+    resolution: {integrity: sha512-VpcoQKb2ZnsOQPlPO2mE9hfR0Aidp7drwTCtaXfpdRHGkXeQ5Nv4rnxmxwUoEDRzu6b/3z4n8oTd+sYhe4fAaA==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+
+  '@traqula/core@1.5.0':
+    resolution: {integrity: sha512-KU2yDB2/Lf3Ay1bhHcIbwL2cAjW7EISUhO4n9MlugxDgHwOd5GswFUkxQIyu66E6pHPVoklL5VASV7pJG26RvA==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+
+  '@traqula/rules-sparql-1-1@1.5.0':
+    resolution: {integrity: sha512-wkTSHGwJkjhs/tUHR0Up4KvwBlK+zvsEhWVCcPcmEDIHE124237hMo4ZPhk9UYMILKJbaqpUbaFg2VZ5DiWK2Q==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+
+  '@traqula/rules-sparql-1-2@1.5.0':
+    resolution: {integrity: sha512-r7WmL6oUOe5D1uoOgUolP4XOGhtLBPl+SK8BzumF1MF8GZ0kPVUFQqwgjyUo7C1v/XZjOd0UQTeAC+LldbREzQ==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+
   '@trpc/client@11.36.7':
     resolution: {integrity: sha512-G/IJfUthFbbVvWd3oCBnP1iIi52eMDn6HIJqg2kT29YjsNRZnDMbaZtAXG4Ox5ZT5No7PNPgLmgTsZWyBXN3+g==}
     peerDependencies:
@@ -2015,6 +2040,9 @@ packages:
   '@types/hast@3.0.5':
     resolution: {integrity: sha512-rp/ezSWaD1m44dPKICGhiskI13nVr7qTloFwDa/IYkhhf5nzwP+zIQcIJh3WIFSBOy/H1PzB40jPjMDksN4F+g==}
 
+  '@types/http-cache-semantics@4.2.0':
+    resolution: {integrity: sha512-L3LgimLHXtGkWikKnsPg0/VFx9OGZaC+eN1u4r+OB1XRqH3meBIAVC2zr1WdMH+RHmnRkqliQAOHNJ/E0j/e0Q==}
+
   '@types/http-link-header@1.0.7':
     resolution: {integrity: sha512-snm5oLckop0K3cTDAiBnZDy6ncx9DJ3mCRDvs42C884MbVYPP74Tiq2hFsSDRTyjK6RyDYDIulPiW23ge+g5Lw==}
 
@@ -2039,9 +2067,6 @@ packages:
   '@types/n3@1.26.6':
     resolution: {integrity: sha512-BLXT2zu5wcbIotEVJsCI/eUjV5QWbwNBPNwnDrEf3qFv844UiCGe8Pg/PKSBR572V2BtBFlu46pDLtvhsOeWqg==}
 
-  '@types/node@18.19.130':
-    resolution: {integrity: sha512-GRaXQx6jGfL8sKfaIDD6OupbIHBr9jv7Jnaml9tB7l4v068PAOXqfcujMMo5PhbIs6ggR1XODELqahT2R8v0fg==}
-
   '@types/node@22.20.7':
     resolution: {integrity: sha512-F/Mcc4pD3YwXQCG50hb8BjB5RmrOere6hge7n2XHf0V8tpkZOVEjwYv9Ql7n0MpMn8Bv7+q12P9w6UHsBm0Sfw==}
 
@@ -2062,9 +2087,6 @@ packages:
   '@types/react@19.3.3':
     resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
 
-  '@types/readable-stream@2.3.15':
-    resolution: {integrity: sha512-oM5JSKQCcICF1wvGgmecmHldZ48OZamtMxcGGVICOJA8o8cahXC1zEVAif8iwoc5j8etxFaRFnf095+CDsuoFQ==}
-
   '@types/readable-stream@4.0.25':
     resolution: {integrity: sha512-7GsxL8Wd5X3jh73/qgW7WCnbBvGSdD8U3E4Jiuus3/8I+PN20DtlkJtwFhr/sImXfDDQ2Z03i/9wNiIF3TVSsw==}
 
@@ -2073,9 +2095,6 @@ packages:
 
   '@types/sizzle@2.3.10':
     resolution: {integrity: sha512-TC0dmN0K8YcWEAEfiPi5gJP14eJe30TTGjkvek3iM/1NdHHsdCA/Td6GvNndMOo/iSnIsZ4HuuhrYPDAmbxzww==}
-
-  '@types/sparqljs@3.1.12':
-    resolution: {integrity: sha512-zg/sdKKtYI0845wKPSuSgunyU1o/+7tRzMw85lHsf4p/0UbA6+65MXAyEtv1nkaqSqrq/bXm7+bqXas+Xo5dpQ==}
 
   '@types/tmp@0.2.6':
     resolution: {integrity: sha512-chhaNf2oKHlRkDGt+tiKE2Z5aJ6qalm7Z9rlLdBwmOiAAf09YQvvoLXjWK4HWPF1xU/fqvMgfNfpVoBscA/tKA==}
@@ -2482,9 +2501,6 @@ packages:
   caniuse-lite@1.0.30001830:
     resolution: {integrity: sha512-0TFl6VuW52V0JxUPXnqjNNxZ9I8bAH9to34KYZZBUWe/5yD+YBWda/mBXxlwnLLHm5LSoGyyo2KeuNheSJXywA==}
 
-  canonicalize@1.0.8:
-    resolution: {integrity: sha512-0CNTVCLZggSh7bc5VkX5WWPWO+cyZbNd07IHIsSXLia/eAq+r836hgk+8BKoEh7949Mda87VUOitx5OddVj64A==}
-
   canonicalize@2.1.0:
     resolution: {integrity: sha512-F705O3xrsUtgt98j7leetNhTWPe+5S72rlL5O4jA1pKqBVQ/dT1O1D6PFxmSXvc0SUOinWS57DKx0I3CHrXJHQ==}
     hasBin: true
@@ -2600,9 +2616,6 @@ packages:
 
   core-util-is@1.0.2:
     resolution: {integrity: sha512-3lqz5YjWTYnW6dlDa5TLaTCcShfar1e40rmcJVwCBJC6mWlFuj0eCHIElmG1g5kyuJ/GD+8Wn4FFCcz4gJPfaQ==}
-
-  cross-fetch@3.2.0:
-    resolution: {integrity: sha512-Q+xVJLoGOeIMXZmbUK4HYk+69cQH6LudR0Vu/pRm2YlU/hDV9CiS0gKUMaWY5f2NeUH9C1nV3bsTlCo0FsTV1Q==}
 
   cross-spawn@7.1.2:
     resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
@@ -3206,8 +3219,8 @@ packages:
   htmlparser2@10.1.0:
     resolution: {integrity: sha512-VTZkM9GWRAtEpveh7MSF6SjjrpNVNNVJfFup7xTY3UpFtm67foy9HDVXneLtFVt4pMz5kZtgNcvCniNFb1hlEQ==}
 
-  htmlparser2@8.0.2:
-    resolution: {integrity: sha512-GYdjWKDkbRLkZ5geuHs5NY1puJ+PXwP7+fHPRz06Eirsb9ugf6d8kkXav6ADhcODhFFPMIXyxkxSuMf3D6NCFA==}
+  http-cache-semantics@4.3.0:
+    resolution: {integrity: sha512-M5t5LlJpS1UHMjvwRQVdFHvPISGeLAxNcrWuJkeGh0KxsqCHZ1O3NXZU/8x7cD0BDcGW8kapxMKTvwlqrNkHkA==}
 
   http-link-header@1.1.4:
     resolution: {integrity: sha512-xT3GPW6/ZbGuw4UvwHqErSCEjNUlwbQJuZn9/q5U4WEKfp2kENVCAlousG1zLxHeaQ/ffOHUNpWamvkbBW0eNw==}
@@ -3235,9 +3248,6 @@ packages:
   ignore@7.0.17:
     resolution: {integrity: sha512-0c3zcBRlWmcKhcIQWckzkYncJRv5HHB8O32wO/FcWL8DDXWDJgiEF6SX9ThbTv5h/eZ+xJK+VvDjjQ+cQJhp3Q==}
     engines: {node: '>= 4'}
-
-  immutable@5.2.1:
-    resolution: {integrity: sha512-CgXNM1BhKqpMjFHTyqQSk09OWqzHNJ/U4BdeBgXoBdR2DdgBdOSv131cO1/YMgzopqnka3B/i949UaMLEKUxOA==}
 
   import-fresh@3.3.1:
     resolution: {integrity: sha512-TR3KfrTZTYLPB6jUjfx6MF9WcWrHL9su5TObK4ZkYgBdWKPOFoSoQIdEuTuR82pmtxH2spWG9h6etwfr1pLBqQ==}
@@ -3473,16 +3483,12 @@ packages:
   jsonfile@6.2.1:
     resolution: {integrity: sha512-zwOTdL3rFQ/lRdBnntKVOX6k5cKJwEc1HdilT71BWEu7J41gXIB2MRp+vxduPSwZJPWBxEzv4yH1wYLJGUHX4Q==}
 
-  jsonld-context-parser@2.4.0:
-    resolution: {integrity: sha512-ZYOfvh525SdPd9ReYY58dxB3E2RUEU4DJ6ZibO8AitcowPeBH4L5rCAitE2om5G1P+HMEgYEYEr4EZKbVN4tpA==}
-    hasBin: true
-
   jsonld-context-parser@3.1.1:
     resolution: {integrity: sha512-Tv3fZBo3t83Em3TB9s8+B2GoXiXTl8R0wzBekIZDSzmu6O/BaXZp2enr/YZ+5AIl5NBEYX/FTbwgFoXehQDqyA==}
     hasBin: true
 
-  jsonld-streaming-parser@4.0.1:
-    resolution: {integrity: sha512-6M4y9YGgADk3nXJebbRrxEdMVBJ9bnz+peAvjTXUievopqaE8sg/qml/I6Sp1ln7rpOKffsNZWSre6B7N76szw==}
+  jsonld-streaming-parser@5.0.2:
+    resolution: {integrity: sha512-Yci8ZGmYi0MRg9MNrfHIqmLHxtHz1uscA1lX5ajZuiNAfMZO9BOxzMnGW8eZ2mq5wHBY2Q0MtIjnfHOHWGDmZA==}
 
   jsonld@9.0.0:
     resolution: {integrity: sha512-pjMIdkXfC1T2wrX9B9i2uXhGdyCmgec3qgMht+TDj+S0qX3bjWMQUfL7NeqEhuRTi8G5ESzmL9uGlST7nzSEWg==}
@@ -3632,8 +3638,9 @@ packages:
   lowlight@1.20.0:
     resolution: {integrity: sha512-8Ktj+prEb1RoCPkEOrPMYUN/nCggB7qAWe3a7OpMjWQkh3l2RD5wKRQ+o8Q8YuI9RG/xs95waaI/E6ym/7NsTw==}
 
-  lru-cache@10.4.3:
-    resolution: {integrity: sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ==}
+  lru-cache@11.5.4:
+    resolution: {integrity: sha512-B8nJCTi8JuSaDBg0tBdnImV6j5O2CXaqKfdj24ZTCFbyivN8KZ2Z+RL3aHjwJAfLutD9cNnObG4SIgW4gMufiw==}
+    engines: {node: 20 || >=22}
 
   lru-cache@5.1.1:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
@@ -3713,8 +3720,8 @@ packages:
     resolution: {integrity: sha512-8q7VEgMJW4J8tcfVPy8g09NcQwZdbwFEqhe/WZkoIzjn/3TGDwtOCYtXGxA3O8tPzpczCCDgv+P2P5y00ZJOOg==}
     engines: {node: '>= 8'}
 
-  microdata-rdf-streaming-parser@2.0.1:
-    resolution: {integrity: sha512-oEEYP3OwPGOtoE4eIyJvX1eJXI7VkGR4gKYqpEufaRXc2ele/Tkid/KMU3Los13wGrOq6woSxLEGOYSHzpRvwA==}
+  microdata-rdf-streaming-parser@3.1.0:
+    resolution: {integrity: sha512-a0z6opV7oEXjucwKBuLWFBlMqWcZTTTspJde6n1J3gfGeVrUyDnmp4rVqgchYt4DpSs7YAmnUy84TUXmJjCd1g==}
 
   micromark-core-commonmark@2.0.4:
     resolution: {integrity: sha512-wxEeE8v8XVvOrxn1TZj74qYhAtTQsSqufHVS3uNVyT1MupXxhyaHk8/9xDNPh9BmL77QNDgWTkZ3RsYHB2ry7w==}
@@ -3856,8 +3863,8 @@ packages:
   ms@2.1.3:
     resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
 
-  n3@1.26.0:
-    resolution: {integrity: sha512-SQknS0ua90rN+3RHuk8BeIqeYyqIH/+ecViZxX08jR4j6MugqWRjtONl3uANG/crWXnOM2WIqBJtjIhVYFha+w==}
+  n3@2.13.12:
+    resolution: {integrity: sha512-z944NsyJi58WXcYevtNkUL2JhVr0KP6nvED9AgymQq5V35TDaNn1N8kO+OWJk/kj4PR0L/ilWB3d7/bWceg1CQ==}
     engines: {node: '>=12.0'}
 
   nanoid@3.3.20:
@@ -3917,15 +3924,6 @@ packages:
   node-exports-info@1.6.2:
     resolution: {integrity: sha512-kXs9Go0cah0qHVV2v389IXQLdLCeE1xfFtjOAF+iobu0OIoG1pje8At2vMHyaPMiPMnG/LWP50twML21eMcAag==}
     engines: {node: '>= 0.4'}
-
-  node-fetch@2.7.0:
-    resolution: {integrity: sha512-c4FRfUm/dbcWZ7U+1Wq0AwCyFL+3nt2bEw05wfxSz+DWpWsitgmSgYmy2dQdWyKC1694ELPqMs/YzUSNozLt8A==}
-    engines: {node: 4.x || >=6.0.0}
-    peerDependencies:
-      encoding: ^0.1.0
-    peerDependenciesMeta:
-      encoding:
-        optional: true
 
   node-releases@2.0.67:
     resolution: {integrity: sha512-qgSZT38oj+YV4qyFmdPQEGRFQRP1l8a0wccOECrcrdGl9KldZlCXrEz7uOviThiOWR1KyqiQYeLrf7M9xRi1bg==}
@@ -4179,17 +4177,14 @@ packages:
     resolution: {integrity: sha512-g8OUrgMXAR9ys/ZuJVfBr05sPPoMA7nHIVs8VEvg9QwM5W4GR2qSFEEHjsyHF1eWlBaf8Ev40WNjQFQ+nJTO3w==}
     engines: {node: '>=18'}
 
-  rdf-data-factory@1.1.3:
-    resolution: {integrity: sha512-ny6CI7m2bq4lfQQmDYvcb2l1F9KtGwz9chipX4oWu2aAtVoXjb7k3d8J1EsgAsEbMXnBipB/iuRen5H2fwRWWQ==}
-
   rdf-data-factory@2.1.0:
     resolution: {integrity: sha512-q81ZuJvrNLHD4x6qPnNKRKYn1VqYkxZ9zFI8I4JwIfAxlfduNNstmO8i0dRIZemORQDbuVEDoKCo4aOwINmUqQ==}
 
   rdf-isomorphic@2.0.1:
     resolution: {integrity: sha512-8pfA3PeDs1sVrZ2R3dCR4KRM69m3pQGhzviNQq5Az/+Zch4I+fKstjGxCZ5ADAFPsm9zxHk8zMEQ/BFcqlnLKw==}
 
-  rdf-parse@4.0.0:
-    resolution: {integrity: sha512-lNVuUKPVAdX9lJYYrJFhdQHFulYjk95BYvuNsE+eUs/M93sdsovH/Ga8bTAxagmpsoQ4LzMPa2YqeHX8ysltOA==}
+  rdf-parse@5.0.0:
+    resolution: {integrity: sha512-q2UO1DCP9IbcX1Yvv+FJCd6c2PmFRpWVYuG8nuTPhOqcS2QYvP0cs6UOaHr0Lhoh7jbrvVbPx3Pb4mdwBrF8bQ==}
 
   rdf-string@2.0.1:
     resolution: {integrity: sha512-SMW4ponnKNrsP9kYpOLyICeM4UJmEXIeS3zri7kPK9gzLFsHD88oiza8LnokNYxd76zW4JoYWD+v4x0g8rJBjw==}
@@ -4197,11 +4192,11 @@ packages:
   rdf-terms@2.0.0:
     resolution: {integrity: sha512-9O+ifVcvY4ZktOr+uXKswoOV6airAsIKeqCr+C47kFZBB8X+NyPSqDRGgI6X+je8It6z2e9jZhWwjJiEZ8Yn5Q==}
 
-  rdfa-streaming-parser@2.0.1:
-    resolution: {integrity: sha512-7Yyaj030LO7iQ38Wh/RNLVeYrVFJeyx3dpCK7C1nvX55eIN/gE4HWfbg4BYI9X7Bd+eUIUMVeiKYLmYjV6apow==}
+  rdfa-streaming-parser@3.1.0:
+    resolution: {integrity: sha512-eAaWlVOqOqYT+mr18HVyg6ZvSQ4UTsSQmpwZaSnP/eYMnb7Wztu3XG7F0A2sCa67hBhshD2XCPXN62uwvGv5jg==}
 
-  rdfxml-streaming-parser@2.4.0:
-    resolution: {integrity: sha512-f+tdI1wxOiPzMbFWRtOwinwPsqac0WIN80668yFKcVdFCSTGOWTM70ucQGUSdDZZo7pce/UvZgV0C3LDj0P7tg==}
+  rdfxml-streaming-parser@3.3.0:
+    resolution: {integrity: sha512-ym3RO0T4K4NOF23BpsvrNyhIdevuZvY/1kYV5gQJ6z3s0m6Ui9ZH1QZIA/VyNEWHG0x1nTg1QzN/0i4KMVk3EA==}
 
   react-dom@19.3.1:
     resolution: {integrity: sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==}
@@ -4362,9 +4357,6 @@ packages:
     resolution: {integrity: sha512-wtZlHyOje6OZTGqAoaDKxFkgRtkF9CnHAVnCHKfuj200wAgL+bSJhdsCD2l0Qx/2ekEXjPWcyKkfGb5CPboslg==}
     engines: {node: '>=0.4'}
 
-  safe-buffer@5.1.2:
-    resolution: {integrity: sha512-Gd2UZBJDkXlY7GbJxfsE8/nvKkUEU1G38c1siN6QP6a9PT9MmHB8GnpscSmMJSoF8LOIrt8ud/wPtojys4G6+g==}
-
   safe-buffer@5.2.1:
     resolution: {integrity: sha512-rp3So07KcdmmKbGvgaNxQSJr7bGVSVk5S9Eq1F+ppbRo70+YeaDxkw5Dd8NPN+GD6bjnYm2VuPuCXmpuYvmCXQ==}
 
@@ -4416,8 +4408,8 @@ packages:
   setimmediate@1.0.5:
     resolution: {integrity: sha512-MATJdZp8sLqDl/68LfQmbP8zKPLQNV6BIZoIgrscFDQ+RsvK/BxeDQOgyxKKoh0y/8h3BqVFnCqQ/gd+reiIXA==}
 
-  shaclc-parse@1.4.3:
-    resolution: {integrity: sha512-MQJWVFjfzzMUvieFO0STWjIo49ywy63UkVSsr0e8+8xHUns6X+i3yWYxNKd+GtSEJjBNZxxrUubog+hnd7PvRA==}
+  shaclc-parse@2.0.0:
+    resolution: {integrity: sha512-YEznPru7QmcIR1lF/lCvvrrcjZ8vWfKBMAketPb2CRWkrA0LUffTzrW0tOepue/evUREkJyl8LeVpcmyyKF+ng==}
 
   sharp@0.35.6:
     resolution: {integrity: sha512-6MTx2/BiKtKIqmYG49Rovjaw9pSk/CM8w4Dy6gMCPFKw+ZpK/icwIJQnEGlkIzCR+HS4arUBzxNM6sE9CgNyeA==}
@@ -4502,16 +4494,6 @@ packages:
 
   space-separated-tokens@2.0.2:
     resolution: {integrity: sha512-PEGlAwrG8yXGXRjW32fGbg66JAlOAwbObuqVoJpv/mRgoWDQfgH1wDPvtzWyUSNAXBGSk8h755YDbbcEy3SH2Q==}
-
-  sparqlalgebrajs@5.0.2:
-    resolution: {integrity: sha512-Xz7byRqWqCMkbM+3ogGmKO/wsezQKQQNleoggP03sCTTFfCh/ZlN5CGt+HkrOenDSktZ93jpKFbbaIRjLOYtWw==}
-    hasBin: true
-
-  sparqljs@3.7.4:
-    resolution: {integrity: sha512-hb4C84gf7KM7vz+iG595mPwvqxOvBJCm9L3dCxtV2zZDht6ZMmMG0tHeeqFeqwb9875yU9U4lhYe4LYRvWj0BQ==}
-    engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
-    deprecated: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
-    hasBin: true
 
   sshpk@1.18.0:
     resolution: {integrity: sha512-2p2KJZTSqQ/I3+HX42EpYOa2l3f8Erv8MWKsy2I9uf4wA7yFIkXRffYdsx86y6z4vHtV8u7g+pPlr8/4ouAxsQ==}
@@ -4666,9 +4648,6 @@ packages:
     resolution: {integrity: sha512-FVDYdxtnj0G6Qm/DhNPSb8Ju59ULcup3tuJxkFb5K8Bv2pUXILbf0xZWU8PX8Ov19OXljbUyveOFwRMwkXzO+A==}
     engines: {node: '>=16'}
 
-  tr46@0.0.3:
-    resolution: {integrity: sha512-N3WMsuqV66lT30CrXNbEjx4GEwlow3v6rr4mCcv6prnfwhS01rkgyFdjPNBYd9br7LpXV1+Emh01fHnq2Gdgrw==}
-
   tree-kill@1.2.2:
     resolution: {integrity: sha512-L0Orpi8qGpRG//Nd+H90vFB+3iHnue1zSSGmNOOCh1GLJ7rUKVwV2HvijphGQS2UmhUZewS9VgvxYIdgr+fG1A==}
     hasBin: true
@@ -4740,9 +4719,6 @@ packages:
     resolution: {integrity: sha512-nWJ91DjeOkej/TA8pXQ3myruKpKEYgqvpw9lz4OPHj/NWFNluYrjbz9j01CJ8yKQd2g4jFoOkINCTW2I5LEEyw==}
     engines: {node: '>= 0.4'}
 
-  undici-types@5.26.5:
-    resolution: {integrity: sha512-JlCMO+ehdEIKqlFxk6IfVoAUVmgz7cU7zD/h9XZ0qzeosSHmUJVOzSQvvYSYWXkFXC+IfLKSIffhv0sVZup6pA==}
-
   undici-types@6.21.0:
     resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
 
@@ -4752,6 +4728,10 @@ packages:
   undici@6.29.2:
     resolution: {integrity: sha512-C+UmjyhIX6k9Mtr3VtxoPU6FmxV44MSEX/y/TSJG67OkAAYdrCUyBf9V9WGGejinKm/x3vj9CYCTmF5NV0cq2w==}
     engines: {node: '>=18.17'}
+
+  undici@8.14.1:
+    resolution: {integrity: sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==}
+    engines: {node: '>=22.19.0'}
 
   unified@11.0.5:
     resolution: {integrity: sha512-xKvGhPWw3k84Qjh8bI3ZeJjqnyadK+GEFtazSfZv/rKeTkTjOJho6mFqh2SM96iIcZokxiOpg78GazTSg8+KHA==}
@@ -4835,12 +4815,6 @@ packages:
 
   w3c-keyname@2.2.8:
     resolution: {integrity: sha512-dpojBhNsCNN7T82Tm7k26A6G9ML3NkhDsnw9n/eoxSRlVBB4CEtIQ/KTCLI2Fwf3ataSXRhYFkQi3SlnFwPvPQ==}
-
-  webidl-conversions@3.0.1:
-    resolution: {integrity: sha512-2JAn3z8AR6rjK8Sm8orRC0h/bcl/DqL7tRPdGZ4I1CjdF+EaMLmYxBHyXuKL849eucPFhvBoxMsflfOb8kxaeQ==}
-
-  whatwg-url@5.0.0:
-    resolution: {integrity: sha512-saE57nupxk6v3HY35+jzBwYa0rKSy0XR8JSxZPwgLr7ys0IBzhGviA1/TUGJLmSVqs8pb9AnvICXEuOHLprYTw==}
 
   which-boxed-primitive@1.1.1:
     resolution: {integrity: sha512-TbX3mj8n0odCBFVlY8AxkqcHASw3L60jIuF8jFP78az3C2YhmGvqbHBpAjTRH2/xqYunrJ9g1jSyjCjpoWzIAA==}
@@ -5028,197 +5002,195 @@ snapshots:
     dependencies:
       buffer: 6.0.3
 
-  '@comunica/actor-abstract-mediatyped@4.5.0':
+  '@comunica/actor-abstract-mediatyped@5.5.1':
     dependencies:
-      '@comunica/core': 4.5.0
-      '@comunica/types': 4.5.0
+      '@comunica/core': 5.5.1
+      '@comunica/types': 5.5.1
 
-  '@comunica/actor-abstract-parse@4.5.0':
+  '@comunica/actor-abstract-parse@5.5.1':
     dependencies:
-      '@comunica/core': 4.5.0
+      '@comunica/core': 5.5.1
       readable-stream: 4.8.0
 
-  '@comunica/actor-http-fetch@4.5.0':
+  '@comunica/actor-http-fetch@5.5.1':
     dependencies:
-      '@comunica/bus-http': 4.5.0
-      '@comunica/context-entries': 4.5.0
-      '@comunica/core': 4.5.0
-      '@comunica/mediatortype-time': 4.5.0
-    transitivePeerDependencies:
-      - encoding
+      '@comunica/bus-http': 5.5.1
+      '@comunica/bus-http-invalidate': 5.5.1
+      '@comunica/context-entries': 5.5.1
+      '@comunica/core': 5.5.1
+      '@comunica/mediatortype-time': 5.5.1
+      '@comunica/types': 5.5.1
+      '@types/http-cache-semantics': 4.2.0
+      http-cache-semantics: 4.3.0
+      undici: 8.14.1
 
-  '@comunica/actor-http-proxy@4.5.0':
+  '@comunica/actor-http-proxy@5.5.1':
     dependencies:
-      '@comunica/bus-http': 4.5.0
-      '@comunica/context-entries': 4.5.0
-      '@comunica/core': 4.5.0
-      '@comunica/mediatortype-time': 4.5.0
-      '@comunica/types': 4.5.0
-    transitivePeerDependencies:
-      - encoding
+      '@comunica/bus-http': 5.5.1
+      '@comunica/context-entries': 5.5.1
+      '@comunica/core': 5.5.1
+      '@comunica/mediatortype-time': 5.5.1
+      '@comunica/types': 5.5.1
 
-  '@comunica/actor-rdf-parse-html-microdata@4.5.0':
+  '@comunica/actor-rdf-parse-html-microdata@5.5.1':
     dependencies:
-      '@comunica/bus-rdf-parse-html': 4.5.0
-      '@comunica/context-entries': 4.5.0
-      '@comunica/core': 4.5.0
-      '@comunica/types': 4.5.0
-      microdata-rdf-streaming-parser: 2.0.1
-    transitivePeerDependencies:
-      - encoding
+      '@comunica/bus-rdf-parse-html': 5.5.1
+      '@comunica/context-entries': 5.5.1
+      '@comunica/core': 5.5.1
+      '@comunica/types': 5.5.1
+      microdata-rdf-streaming-parser: 3.1.0
 
-  '@comunica/actor-rdf-parse-html-rdfa@4.5.0':
+  '@comunica/actor-rdf-parse-html-rdfa@5.5.1':
     dependencies:
-      '@comunica/bus-rdf-parse-html': 4.5.0
-      '@comunica/context-entries': 4.5.0
-      '@comunica/core': 4.5.0
-      '@comunica/types': 4.5.0
-      rdfa-streaming-parser: 2.0.1
-    transitivePeerDependencies:
-      - encoding
+      '@comunica/bus-rdf-parse-html': 5.5.1
+      '@comunica/context-entries': 5.5.1
+      '@comunica/core': 5.5.1
+      '@comunica/types': 5.5.1
+      rdfa-streaming-parser: 3.1.0
 
-  '@comunica/actor-rdf-parse-html-script@4.5.0':
+  '@comunica/actor-rdf-parse-html-script@5.5.1':
     dependencies:
-      '@comunica/bus-rdf-parse': 4.5.0
-      '@comunica/bus-rdf-parse-html': 4.5.0
-      '@comunica/context-entries': 4.5.0
-      '@comunica/core': 4.5.0
-      '@comunica/types': 4.5.0
+      '@comunica/bus-rdf-parse': 5.5.1
+      '@comunica/bus-rdf-parse-html': 5.5.1
+      '@comunica/context-entries': 5.5.1
+      '@comunica/core': 5.5.1
+      '@comunica/types': 5.5.1
       '@rdfjs/types': 2.0.1
       readable-stream: 4.8.0
       relative-to-absolute-iri: 1.0.9
-    transitivePeerDependencies:
-      - encoding
 
-  '@comunica/actor-rdf-parse-html@4.5.0':
+  '@comunica/actor-rdf-parse-html@5.5.1':
     dependencies:
-      '@comunica/bus-rdf-parse': 4.5.0
-      '@comunica/bus-rdf-parse-html': 4.5.0
-      '@comunica/core': 4.5.0
-      '@comunica/types': 4.5.0
+      '@comunica/bus-rdf-parse': 5.5.1
+      '@comunica/bus-rdf-parse-html': 5.5.1
+      '@comunica/core': 5.5.1
+      '@comunica/types': 5.5.1
       '@rdfjs/types': 2.0.1
       htmlparser2: 10.1.0
       readable-stream: 4.8.0
 
-  '@comunica/actor-rdf-parse-jsonld@4.5.0':
+  '@comunica/actor-rdf-parse-jsonld@5.5.1':
     dependencies:
-      '@comunica/bus-http': 4.5.0
-      '@comunica/bus-rdf-parse': 4.5.0
-      '@comunica/context-entries': 4.5.0
-      '@comunica/core': 4.5.0
-      '@comunica/types': 4.5.0
+      '@comunica/bus-http': 5.5.1
+      '@comunica/bus-http-invalidate': 5.5.1
+      '@comunica/bus-rdf-parse': 5.5.1
+      '@comunica/context-entries': 5.5.1
+      '@comunica/core': 5.5.1
+      '@comunica/types': 5.5.1
       '@jeswr/stream-to-string': 2.0.0
-      jsonld-context-parser: 2.4.0
-      jsonld-streaming-parser: 4.0.1
-    transitivePeerDependencies:
-      - encoding
+      jsonld-context-parser: 3.1.1
+      jsonld-streaming-parser: 5.0.2
+      lru-cache: 11.5.4
 
-  '@comunica/actor-rdf-parse-n3@4.5.0':
+  '@comunica/actor-rdf-parse-n3@5.5.1':
     dependencies:
-      '@comunica/bus-rdf-parse': 4.5.0
-      '@comunica/context-entries': 4.5.0
-      '@comunica/types': 4.5.0
-      n3: 1.26.0
-    transitivePeerDependencies:
-      - encoding
+      '@comunica/bus-rdf-parse': 5.5.1
+      '@comunica/context-entries': 5.5.1
+      '@comunica/types': 5.5.1
+      n3: 2.13.12
 
-  '@comunica/actor-rdf-parse-rdfxml@4.5.0':
+  '@comunica/actor-rdf-parse-rdfxml@5.5.1':
     dependencies:
-      '@comunica/bus-rdf-parse': 4.5.0
-      '@comunica/context-entries': 4.5.0
-      rdfxml-streaming-parser: 2.4.0
-    transitivePeerDependencies:
-      - encoding
+      '@comunica/bus-rdf-parse': 5.5.1
+      '@comunica/context-entries': 5.5.1
+      rdfxml-streaming-parser: 3.3.0
 
-  '@comunica/actor-rdf-parse-shaclc@4.5.0':
+  '@comunica/actor-rdf-parse-shaclc@5.5.1':
     dependencies:
-      '@comunica/bus-rdf-parse': 4.5.0
-      '@comunica/types': 4.5.0
+      '@comunica/bus-rdf-parse': 5.5.1
+      '@comunica/types': 5.5.1
       '@jeswr/stream-to-string': 2.0.0
       '@rdfjs/types': 2.0.1
       asynciterator: 3.10.0
       readable-stream: 4.8.0
-      shaclc-parse: 1.4.3
+      shaclc-parse: 2.0.0
 
-  '@comunica/actor-rdf-parse-xml-rdfa@4.5.0':
+  '@comunica/actor-rdf-parse-xml-rdfa@5.5.1':
     dependencies:
-      '@comunica/bus-rdf-parse': 4.5.0
-      '@comunica/context-entries': 4.5.0
-      '@comunica/types': 4.5.0
-      rdfa-streaming-parser: 2.0.1
-    transitivePeerDependencies:
-      - encoding
+      '@comunica/bus-rdf-parse': 5.5.1
+      '@comunica/context-entries': 5.5.1
+      '@comunica/types': 5.5.1
+      rdfa-streaming-parser: 3.1.0
 
-  '@comunica/bus-http@4.5.0':
+  '@comunica/bus-http-invalidate@5.5.1':
     dependencies:
-      '@comunica/core': 4.5.0
+      '@comunica/core': 5.5.1
+
+  '@comunica/bus-http@5.5.1':
+    dependencies:
+      '@comunica/core': 5.5.1
+      '@comunica/types': 5.5.1
       '@jeswr/stream-to-string': 2.0.0
       is-stream: 2.0.1
       readable-from-web: 1.0.0
       readable-stream-node-to-web: 1.0.1
 
-  '@comunica/bus-init@4.5.0':
+  '@comunica/bus-init@5.5.1':
     dependencies:
-      '@comunica/core': 4.5.0
+      '@comunica/core': 5.5.1
       readable-stream: 4.8.0
 
-  '@comunica/bus-rdf-parse-html@4.5.0':
+  '@comunica/bus-rdf-parse-html@5.5.1':
     dependencies:
-      '@comunica/core': 4.5.0
+      '@comunica/core': 5.5.1
       '@rdfjs/types': 2.0.1
 
-  '@comunica/bus-rdf-parse@4.5.0':
+  '@comunica/bus-rdf-parse@5.5.1':
     dependencies:
-      '@comunica/actor-abstract-mediatyped': 4.5.0
-      '@comunica/actor-abstract-parse': 4.5.0
-      '@comunica/core': 4.5.0
+      '@comunica/actor-abstract-mediatyped': 5.5.1
+      '@comunica/actor-abstract-parse': 5.5.1
+      '@comunica/core': 5.5.1
       '@rdfjs/types': 2.0.1
 
-  '@comunica/config-query-sparql@4.4.0': {}
+  '@comunica/config-query-sparql@5.5.0': {}
 
-  '@comunica/context-entries@4.5.0':
+  '@comunica/context-entries@5.5.1':
     dependencies:
-      '@comunica/core': 4.5.0
-      '@comunica/types': 4.5.0
+      '@comunica/core': 5.5.1
+      '@comunica/types': 5.5.1
+      '@comunica/utils-algebra': 5.5.0
       '@rdfjs/types': 2.0.1
-      jsonld-context-parser: 2.4.0
-      sparqlalgebrajs: 5.0.2
-    transitivePeerDependencies:
-      - encoding
+      jsonld-context-parser: 3.1.1
 
-  '@comunica/core@4.5.0':
+  '@comunica/core@5.5.1':
     dependencies:
-      '@comunica/types': 4.5.0
-      immutable: 5.2.1
+      '@comunica/types': 5.5.1
 
-  '@comunica/mediator-combine-pipeline@4.5.0':
+  '@comunica/mediator-combine-pipeline@5.5.1':
     dependencies:
-      '@comunica/core': 4.5.0
-      '@comunica/types': 4.5.0
+      '@comunica/core': 5.5.1
+      '@comunica/types': 5.5.1
 
-  '@comunica/mediator-combine-union@4.5.0':
+  '@comunica/mediator-combine-union@5.5.1':
     dependencies:
-      '@comunica/core': 4.5.0
+      '@comunica/core': 5.5.1
 
-  '@comunica/mediator-number@4.5.0':
+  '@comunica/mediator-number@5.5.1':
     dependencies:
-      '@comunica/core': 4.5.0
+      '@comunica/core': 5.5.1
 
-  '@comunica/mediator-race@4.5.0':
+  '@comunica/mediator-race@5.5.1':
     dependencies:
-      '@comunica/core': 4.5.0
+      '@comunica/core': 5.5.1
 
-  '@comunica/mediatortype-time@4.5.0':
+  '@comunica/mediatortype-time@5.5.1':
     dependencies:
-      '@comunica/core': 4.5.0
+      '@comunica/core': 5.5.1
 
-  '@comunica/types@4.5.0':
+  '@comunica/types@5.5.1':
     dependencies:
+      '@comunica/utils-algebra': 5.5.0
       '@rdfjs/types': 2.0.1
       '@types/yargs': 17.0.35
       asynciterator: 3.10.0
-      lru-cache: 10.4.3
-      sparqlalgebrajs: 5.0.2
+      lru-cache: 11.5.4
+
+  '@comunica/utils-algebra@5.5.0':
+    dependencies:
+      '@rdfjs/types': 2.0.1
+      '@traqula/algebra-transformations-1-2': 1.5.0
+      '@traqula/core': 1.5.0
+      rdf-terms: 2.0.0
 
   '@corvu/utils@0.4.2(solid-js@1.9.20)':
     dependencies:
@@ -6363,10 +6335,6 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@rdfjs/types@1.1.2':
-    dependencies:
-      '@types/node': 22.20.7
-
   '@rdfjs/types@2.0.1':
     dependencies:
       '@types/node': 22.20.7
@@ -6744,6 +6712,37 @@ snapshots:
       '@tiptap/extensions': 3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)
       '@tiptap/pm': 3.35.2
 
+  '@traqula/algebra-transformations-1-1@1.5.0':
+    dependencies:
+      '@traqula/core': 1.5.0
+      '@traqula/rules-sparql-1-1': 1.5.0
+      fast-deep-equal: 3.1.3
+      rdf-data-factory: 2.1.0
+      rdf-isomorphic: 2.0.1
+      rdf-string: 2.0.1
+
+  '@traqula/algebra-transformations-1-2@1.5.0':
+    dependencies:
+      '@traqula/algebra-transformations-1-1': 1.5.0
+      '@traqula/rules-sparql-1-2': 1.5.0
+      rdf-string: 2.0.1
+
+  '@traqula/chevrotain@1.1.0': {}
+
+  '@traqula/core@1.5.0':
+    dependencies:
+      '@traqula/chevrotain': 1.1.0
+
+  '@traqula/rules-sparql-1-1@1.5.0':
+    dependencies:
+      '@traqula/chevrotain': 1.1.0
+      '@traqula/core': 1.5.0
+
+  '@traqula/rules-sparql-1-2@1.5.0':
+    dependencies:
+      '@traqula/core': 1.5.0
+      '@traqula/rules-sparql-1-1': 1.5.0
+
   '@trpc/client@11.36.7(@trpc/server@11.36.7(next@16.5.0(@babel/core@7.29.17(supports-color@8.1.1))(@types/node@22.20.7)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@5.9.3))(typescript@5.9.3)':
     dependencies:
       '@trpc/server': 11.36.7(next@16.5.0(@babel/core@7.29.17(supports-color@8.1.1))(@types/node@22.20.7)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@5.9.3)
@@ -6779,6 +6778,8 @@ snapshots:
     dependencies:
       '@types/unist': 3.0.3
 
+  '@types/http-cache-semantics@4.2.0': {}
+
   '@types/http-link-header@1.0.7':
     dependencies:
       '@types/node': 22.20.7
@@ -6804,10 +6805,6 @@ snapshots:
       '@rdfjs/types': 2.0.1
       '@types/node': 22.20.7
 
-  '@types/node@18.19.130':
-    dependencies:
-      undici-types: 5.26.5
-
   '@types/node@22.20.7':
     dependencies:
       undici-types: 6.21.0
@@ -6830,11 +6827,6 @@ snapshots:
     dependencies:
       csstype: 3.2.4
 
-  '@types/readable-stream@2.3.15':
-    dependencies:
-      '@types/node': 22.20.7
-      safe-buffer: 5.1.2
-
   '@types/readable-stream@4.0.25':
     dependencies:
       '@types/node': 22.20.7
@@ -6842,10 +6834,6 @@ snapshots:
   '@types/sinonjs__fake-timers@8.1.1': {}
 
   '@types/sizzle@2.3.10': {}
-
-  '@types/sparqljs@3.1.12':
-    dependencies:
-      '@rdfjs/types': 2.0.1
 
   '@types/tmp@0.2.6': {}
 
@@ -7253,8 +7241,6 @@ snapshots:
 
   caniuse-lite@1.0.30001830: {}
 
-  canonicalize@1.0.8: {}
-
   canonicalize@2.1.0: {}
 
   caseless@0.12.0: {}
@@ -7353,12 +7339,6 @@ snapshots:
   copy-anything@4.1.5: {}
 
   core-util-is@1.0.2: {}
-
-  cross-fetch@3.2.0:
-    dependencies:
-      node-fetch: 2.7.0
-    transitivePeerDependencies:
-      - encoding
 
   cross-spawn@7.1.2:
     dependencies:
@@ -8168,12 +8148,7 @@ snapshots:
       domutils: 3.2.2
       entities: 7.0.1
 
-  htmlparser2@8.0.2:
-    dependencies:
-      domelementtype: 2.3.0
-      domhandler: 5.0.3
-      domutils: 3.2.2
-      entities: 4.5.0
+  http-cache-semantics@4.3.0: {}
 
   http-link-header@1.1.4: {}
 
@@ -8197,8 +8172,6 @@ snapshots:
   ignore@5.3.2: {}
 
   ignore@7.0.17: {}
-
-  immutable@5.2.1: {}
 
   import-fresh@3.3.1:
     dependencies:
@@ -8419,16 +8392,6 @@ snapshots:
     optionalDependencies:
       graceful-fs: 4.2.12
 
-  jsonld-context-parser@2.4.0:
-    dependencies:
-      '@types/http-link-header': 1.0.7
-      '@types/node': 18.19.130
-      cross-fetch: 3.2.0
-      http-link-header: 1.1.4
-      relative-to-absolute-iri: 1.0.9
-    transitivePeerDependencies:
-      - encoding
-
   jsonld-context-parser@3.1.1:
     dependencies:
       '@types/http-link-header': 1.0.7
@@ -8436,17 +8399,16 @@ snapshots:
       http-link-header: 1.1.4
       relative-to-absolute-iri: 1.0.9
 
-  jsonld-streaming-parser@4.0.1:
+  jsonld-streaming-parser@5.0.2:
     dependencies:
       '@bergos/jsonparse': 1.4.2
-      '@rdfjs/types': 2.0.1
       '@types/http-link-header': 1.0.7
       '@types/readable-stream': 4.0.25
       buffer: 6.0.3
-      canonicalize: 1.0.8
+      canonicalize: 2.1.0
       http-link-header: 1.1.4
       jsonld-context-parser: 3.1.1
-      rdf-data-factory: 1.1.3
+      rdf-data-factory: 2.1.0
       readable-stream: 4.8.0
 
   jsonld@9.0.0:
@@ -8585,7 +8547,7 @@ snapshots:
       fault: 1.0.4
       highlight.js: 10.7.3
 
-  lru-cache@10.4.3: {}
+  lru-cache@11.5.4: {}
 
   lru-cache@5.1.1:
     dependencies:
@@ -8770,11 +8732,10 @@ snapshots:
 
   merge2@1.4.1: {}
 
-  microdata-rdf-streaming-parser@2.0.1:
+  microdata-rdf-streaming-parser@3.1.0:
     dependencies:
-      '@rdfjs/types': 2.0.1
-      htmlparser2: 8.0.2
-      rdf-data-factory: 1.1.3
+      htmlparser2: 10.1.0
+      rdf-data-factory: 2.1.0
       readable-stream: 4.8.0
       relative-to-absolute-iri: 1.0.9
 
@@ -9017,7 +8978,7 @@ snapshots:
 
   ms@2.1.3: {}
 
-  n3@1.26.0:
+  n3@2.13.12:
     dependencies:
       buffer: 6.0.3
       readable-stream: 4.8.0
@@ -9081,10 +9042,6 @@ snapshots:
       es-errors: 1.3.0
       object.entries: 1.1.9
       semver: 6.3.2
-
-  node-fetch@2.7.0:
-    dependencies:
-      whatwg-url: 5.0.0
 
   node-releases@2.0.67: {}
 
@@ -9419,10 +9376,6 @@ snapshots:
     dependencies:
       setimmediate: 1.0.5
 
-  rdf-data-factory@1.1.3:
-    dependencies:
-      '@rdfjs/types': 1.1.2
-
   rdf-data-factory@2.1.0:
     dependencies:
       '@rdfjs/types': 2.0.1
@@ -9433,36 +9386,34 @@ snapshots:
       rdf-string: 2.0.1
       rdf-terms: 2.0.0
 
-  rdf-parse@4.0.0:
+  rdf-parse@5.0.0:
     dependencies:
-      '@comunica/actor-http-fetch': 4.5.0
-      '@comunica/actor-http-proxy': 4.5.0
-      '@comunica/actor-rdf-parse-html': 4.5.0
-      '@comunica/actor-rdf-parse-html-microdata': 4.5.0
-      '@comunica/actor-rdf-parse-html-rdfa': 4.5.0
-      '@comunica/actor-rdf-parse-html-script': 4.5.0
-      '@comunica/actor-rdf-parse-jsonld': 4.5.0
-      '@comunica/actor-rdf-parse-n3': 4.5.0
-      '@comunica/actor-rdf-parse-rdfxml': 4.5.0
-      '@comunica/actor-rdf-parse-shaclc': 4.5.0
-      '@comunica/actor-rdf-parse-xml-rdfa': 4.5.0
-      '@comunica/bus-http': 4.5.0
-      '@comunica/bus-init': 4.5.0
-      '@comunica/bus-rdf-parse': 4.5.0
-      '@comunica/bus-rdf-parse-html': 4.5.0
-      '@comunica/config-query-sparql': 4.4.0
-      '@comunica/context-entries': 4.5.0
-      '@comunica/core': 4.5.0
-      '@comunica/mediator-combine-pipeline': 4.5.0
-      '@comunica/mediator-combine-union': 4.5.0
-      '@comunica/mediator-number': 4.5.0
-      '@comunica/mediator-race': 4.5.0
+      '@comunica/actor-http-fetch': 5.5.1
+      '@comunica/actor-http-proxy': 5.5.1
+      '@comunica/actor-rdf-parse-html': 5.5.1
+      '@comunica/actor-rdf-parse-html-microdata': 5.5.1
+      '@comunica/actor-rdf-parse-html-rdfa': 5.5.1
+      '@comunica/actor-rdf-parse-html-script': 5.5.1
+      '@comunica/actor-rdf-parse-jsonld': 5.5.1
+      '@comunica/actor-rdf-parse-n3': 5.5.1
+      '@comunica/actor-rdf-parse-rdfxml': 5.5.1
+      '@comunica/actor-rdf-parse-shaclc': 5.5.1
+      '@comunica/actor-rdf-parse-xml-rdfa': 5.5.1
+      '@comunica/bus-http': 5.5.1
+      '@comunica/bus-init': 5.5.1
+      '@comunica/bus-rdf-parse': 5.5.1
+      '@comunica/bus-rdf-parse-html': 5.5.1
+      '@comunica/config-query-sparql': 5.5.0
+      '@comunica/context-entries': 5.5.1
+      '@comunica/core': 5.5.1
+      '@comunica/mediator-combine-pipeline': 5.5.1
+      '@comunica/mediator-combine-union': 5.5.1
+      '@comunica/mediator-number': 5.5.1
+      '@comunica/mediator-race': 5.5.1
       '@rdfjs/types': 2.0.1
-      rdf-data-factory: 1.1.3
+      rdf-data-factory: 2.1.0
       readable-stream: 4.8.0
       stream-to-string: 1.2.1
-    transitivePeerDependencies:
-      - encoding
 
   rdf-string@2.0.1:
     dependencies:
@@ -9473,21 +9424,19 @@ snapshots:
       rdf-data-factory: 2.1.0
       rdf-string: 2.0.1
 
-  rdfa-streaming-parser@2.0.1:
+  rdfa-streaming-parser@3.1.0:
     dependencies:
-      '@rdfjs/types': 2.0.1
-      htmlparser2: 8.0.2
-      rdf-data-factory: 1.1.3
+      htmlparser2: 10.1.0
+      rdf-data-factory: 2.1.0
       readable-stream: 4.8.0
       relative-to-absolute-iri: 1.0.9
 
-  rdfxml-streaming-parser@2.4.0:
+  rdfxml-streaming-parser@3.3.0:
     dependencies:
-      '@rdfjs/types': 2.0.1
       '@rubensworks/saxes': 6.0.1
-      '@types/readable-stream': 2.3.15
+      '@types/readable-stream': 4.0.25
       buffer: 6.0.3
-      rdf-data-factory: 1.1.3
+      rdf-data-factory: 2.1.0
       readable-stream: 4.8.0
       relative-to-absolute-iri: 1.0.9
       validate-iri: 1.0.1
@@ -9698,8 +9647,6 @@ snapshots:
       has-symbols: 1.1.0
       isarray: 2.0.5
 
-  safe-buffer@5.1.2: {}
-
   safe-buffer@5.2.1: {}
 
   safe-push-apply@1.0.0:
@@ -9751,10 +9698,10 @@ snapshots:
 
   setimmediate@1.0.5: {}
 
-  shaclc-parse@1.4.3:
+  shaclc-parse@2.0.0:
     dependencies:
       '@rdfjs/types': 2.0.1
-      n3: 1.26.0
+      n3: 2.13.12
 
   sharp@0.35.6(@types/node@22.20.7):
     dependencies:
@@ -9870,21 +9817,6 @@ snapshots:
   source-map-js@1.3.0: {}
 
   space-separated-tokens@2.0.2: {}
-
-  sparqlalgebrajs@5.0.2:
-    dependencies:
-      '@types/sparqljs': 3.1.12
-      fast-deep-equal: 3.1.3
-      minimist: 1.2.8
-      rdf-data-factory: 2.1.0
-      rdf-isomorphic: 2.0.1
-      rdf-string: 2.0.1
-      rdf-terms: 2.0.0
-      sparqljs: 3.7.4
-
-  sparqljs@3.7.4:
-    dependencies:
-      rdf-data-factory: 1.1.3
 
   sshpk@1.18.0:
     dependencies:
@@ -10058,8 +9990,6 @@ snapshots:
     dependencies:
       tldts: 6.1.86
 
-  tr46@0.0.3: {}
-
   tree-kill@1.2.2: {}
 
   trim-lines@3.0.1: {}
@@ -10146,13 +10076,13 @@ snapshots:
       has-symbols: 1.1.0
       which-boxed-primitive: 1.1.1
 
-  undici-types@5.26.5: {}
-
   undici-types@6.21.0: {}
 
   undici-types@7.24.6: {}
 
   undici@6.29.2: {}
+
+  undici@8.14.1: {}
 
   unified@11.0.5:
     dependencies:
@@ -10267,13 +10197,6 @@ snapshots:
       vfile-message: 4.0.4
 
   w3c-keyname@2.2.8: {}
-
-  webidl-conversions@3.0.1: {}
-
-  whatwg-url@5.0.0:
-    dependencies:
-      tr46: 0.0.3
-      webidl-conversions: 3.0.1
 
   which-boxed-primitive@1.1.1:
     dependencies:
