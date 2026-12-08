@@ -23,34 +23,44 @@ interface FacetsProps {
 
 const hiddenFacets = ["hvdCategory", "is_hvd", "dataScope", "scoring"];
 
+const emptySearchParams = { getAll: () => [] };
+
+export function getVisibleFacets(
+  facets: Facet[],
+  searchParams: { getAll(key: string): string[] } = emptySearchParams,
+): Facet[] {
+  return (
+    facets
+      .filter((facet) => !hiddenFacets.includes(facet.id))
+      // Rebuild facets to include selected items even if they were not returned by the search
+      .map((facet) => {
+        if (facet.items.length === 0) {
+          const selectedItems = searchParams.getAll(facet.id);
+          if (selectedItems.length > 0) {
+            return {
+              ...facet,
+              items: selectedItems.map((item) => ({
+                id: item,
+                title: item,
+                count: 0,
+              })),
+            };
+          }
+        }
+        return facet;
+      })
+      // Filter out facets that still have no items
+      .filter((facet) => facet.items.length > 0)
+  );
+}
+
 export default function Facets({ facets, isPending }: FacetsProps) {
   const searchParams = useSearchParams();
 
-  const extendedFacets = useMemo(() => {
-    return (
-      facets
-        .filter((facet) => !hiddenFacets.includes(facet.id))
-        // Rebuild facets to include selected items even if they were not returned by the search
-        .map((facet) => {
-          if (facet.items.length === 0) {
-            const selectedItems = searchParams.getAll(facet.id);
-            if (selectedItems.length > 0) {
-              return {
-                ...facet,
-                items: selectedItems.map((item) => ({
-                  id: item,
-                  title: item,
-                  count: 0,
-                })),
-              };
-            }
-          }
-          return facet;
-        })
-        // Filter out facets that still have no items
-        .filter((facet) => facet.items.length > 0)
-    );
-  }, [facets, searchParams]);
+  const extendedFacets = useMemo(
+    () => getVisibleFacets(facets, searchParams),
+    [facets, searchParams],
+  );
 
   return (
     <div className="flex flex-col gap-4">
