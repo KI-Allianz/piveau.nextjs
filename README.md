@@ -84,6 +84,14 @@ IMAGOR_SIGNER_TRUNCATE= # Empty unless imagor sets IMAGOR_SIGNER_TRUNCATE
 IMAGOR_INTERNAL_URL="http://localhost:8001" # Local development only
 ```
 
+Images pasted into the dataset description are rewritten to signed imagor URLs.
+For local development, run imagor on port `8001` and set `IMAGOR_SECRET` to
+the same value used by that instance. The imagor service must also use the same
+`IMAGOR_SIGNER_TYPE` and optional `IMAGOR_SIGNER_TRUNCATE`. Production routes
+`/images` through Traefik instead of `IMAGOR_INTERNAL_URL`; that router must
+strip the `/images` prefix before forwarding to imagor, because the signature
+covers the path after the prefix.
+
 Run the following command to generate a secret for `AUTH_SECRET`:
 
 ```bash

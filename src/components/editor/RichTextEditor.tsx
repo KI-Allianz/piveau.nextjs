@@ -3,7 +3,9 @@
 import * as React from "react";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
+import Image from "@tiptap/extension-image";
 import Placeholder from "@tiptap/extension-placeholder";
+import { toast } from "sonner";
 import {
   Bold,
   Code,
@@ -16,16 +18,47 @@ import {
   Undo2,
 } from "lucide-react";
 
+import { trpc } from "@/app/_trpc/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Spinner } from "@/components/ui/spinner";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import {
+  collectPastedImageSources,
+  rewritePastedImages,
+  sanitizePastedHtml,
+} from "@/lib/imagor/paste";
 import { cn } from "@/lib/utils";
 
 type TiptapEditor = NonNullable<ReturnType<typeof useEditor>>;
+
+/** Keep in sync with the zod limit on imagor.signImages. */
+const MAX_IMAGES_PER_PASTE = 50;
+
+/**
+ * Tiptap's image extension with an extra attribute that keeps the original
+ * remote URL. It is useful for later re-signing after a secret rotation.
+ */
+const ImagorImage = Image.extend({
+  addAttributes() {
+    return {
+      ...this.parent?.(),
+      "data-imagor-source": {
+        default: null,
+        parseHTML: (element: HTMLElement) =>
+          element.getAttribute("data-imagor-source"),
+        renderHTML: (attributes: Record<string, unknown>) =>
+          attributes["data-imagor-source"]
+            ? { "data-imagor-source": attributes["data-imagor-source"] }
+            : {},
+      },
+    };
+  },
+});
 
 interface RichTextEditorProps {
   id?: string;
@@ -239,14 +272,104 @@ export function RichTextEditor({
   onBlur,
   invalid = false,
 }: RichTextEditorProps) {
+  const utils = trpc.useUtils();
   const onChangeRef = React.useRef(onChange);
   const onBlurRef = React.useRef(onBlur);
   const lastEmittedHtml = React.useRef(value ?? "");
+  const editorRef = React.useRef<TiptapEditor | null>(null);
+  const convertingRef = React.useRef(false);
+  const [converting, setConverting] = React.useState(false);
 
   React.useEffect(() => {
     onChangeRef.current = onChange;
     onBlurRef.current = onBlur;
   }, [onChange, onBlur]);
+
+  const insertHtml = React.useCallback((html: string) => {
+    const current = editorRef.current;
+    if (!current || current.isDestroyed) return;
+    current.chain().focus().insertContent(html).run();
+  }, []);
+
+  const handlePaste = React.useCallback(
+    (event: ClipboardEvent) => {
+      const current = editorRef.current;
+      if (!current || current.isDestroyed) return false;
+      if (convertingRef.current) return true;
+
+      const html = event.clipboardData?.getData("text/html");
+      if (!html || !/<img\b/i.test(html)) return false;
+
+      event.preventDefault();
+
+      const allSources = collectPastedImageSources(html);
+      const sources = allSources.slice(0, MAX_IMAGES_PER_PASTE);
+
+      if (sources.length === 0) {
+        insertHtml(
+          sanitizePastedHtml(rewritePastedImages(html, new Map())),
+        );
+        return true;
+      }
+
+      if (allSources.length > sources.length) {
+        toast.warning(
+          `Only the first ${MAX_IMAGES_PER_PASTE} images can be copied at once`,
+        );
+      }
+
+      convertingRef.current = true;
+      setConverting(true);
+      current.setEditable(false);
+
+      void (async () => {
+        try {
+          const result = await utils.client.imagor.signImages.mutate({
+            sources,
+          });
+          const signed = new Map<string, string>();
+
+          for (const image of result.images) {
+            if (image.url) signed.set(image.source, image.url);
+          }
+
+          insertHtml(sanitizePastedHtml(rewritePastedImages(html, signed)));
+
+          const failed = result.images.filter((image) => !image.url).length;
+          if (failed > 0) {
+            toast.warning(
+              failed === 1
+                ? "One image could not be copied and was removed"
+                : `${failed} images could not be copied and were removed`,
+            );
+          }
+        } catch (error) {
+          insertHtml(
+            sanitizePastedHtml(rewritePastedImages(html, new Map())),
+          );
+          toast.error("Could not prepare pasted images", {
+            description:
+              error instanceof Error ? error.message : undefined,
+          });
+        } finally {
+          const active = editorRef.current;
+          if (active && !active.isDestroyed) {
+            active.setEditable(true);
+          }
+          convertingRef.current = false;
+          setConverting(false);
+        }
+      })();
+
+      return true;
+    },
+    [insertHtml, utils],
+  );
+
+  const handlePasteRef = React.useRef(handlePaste);
+  React.useEffect(() => {
+    handlePasteRef.current = handlePaste;
+  }, [handlePaste]);
 
   const editor = useEditor({
     immediatelyRender: false,
@@ -259,6 +382,15 @@ export function RichTextEditor({
           autolink: true,
         },
       }),
+      ImagorImage.configure({
+        inline: false,
+        allowBase64: false,
+        HTMLAttributes: {
+          loading: "lazy",
+          decoding: "async",
+          referrerpolicy: "no-referrer",
+        },
+      }),
       Placeholder.configure({
         placeholder: placeholder ?? "",
       }),
@@ -269,6 +401,7 @@ export function RichTextEditor({
         ...(id ? { id } : {}),
         "aria-invalid": invalid ? "true" : "false",
       },
+      handlePaste: (_view, event) => handlePasteRef.current(event),
     },
     onUpdate: ({ editor }) => {
       const html = editor.isEmpty ? "" : editor.getHTML();
@@ -277,6 +410,14 @@ export function RichTextEditor({
     },
     onBlur: () => onBlurRef.current?.(),
   });
+
+  React.useEffect(() => {
+    editorRef.current = editor ?? null;
+
+    return () => {
+      editorRef.current = null;
+    };
+  }, [editor]);
 
   React.useEffect(() => {
     if (!editor) return;
@@ -296,6 +437,7 @@ export function RichTextEditor({
 
   return (
     <div
+      aria-busy={converting}
       className={cn(
         "rich-text-editor overflow-hidden rounded-md border border-input bg-transparent shadow-xs transition-[color,box-shadow]",
         "focus-within:border-ring focus-within:ring-ring/50 focus-within:ring-[3px]",
@@ -304,6 +446,12 @@ export function RichTextEditor({
       )}
     >
       {editor && <RichTextToolbar editor={editor} />}
+      {converting && (
+        <div className="flex items-center gap-2 border-b bg-muted/30 px-3 py-1.5 text-xs text-muted-foreground">
+          <Spinner className="size-3" />
+          Preparing pasted images…
+        </div>
+      )}
       {editor ? (
         <EditorContent editor={editor} />
       ) : (
