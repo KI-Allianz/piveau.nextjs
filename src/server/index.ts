@@ -7,6 +7,7 @@ import {
   SetPublicationStatusParamsSchema,
 } from "./schemas/search";
 import { AssistantParamsSchema } from "./schemas/assistant";
+import { ImagorSignParamsSchema } from "./schemas/imagor";
 import { protectedProcedure, publicProcedure } from "./auth/procedures";
 import { BACKEND_URLS } from "@/lib/urls";
 import type { AssistantResponse, TraceStep } from "@/lib/assistant";
@@ -33,6 +34,10 @@ import {
   searchCatalogues,
 } from "@/lib/repo/catalogue/api";
 import { getKeycloakPermissions } from "@/lib/auth/permissions";
+import {
+  ImagorConfigError,
+  signImagorSources,
+} from "@/lib/imagor/sign";
 
 export function getAxiosInstance(
   ctx: {
@@ -232,6 +237,24 @@ export const appRouter = router({
           input.publicationStatus,
           getAxiosInstance(ctx),
         );
+      }),
+  },
+
+  imagor: {
+    signImages: protectedProcedure
+      .input(ImagorSignParamsSchema)
+      .mutation(({ input }) => {
+        try {
+          return { images: signImagorSources(input.sources) };
+        } catch (error) {
+          if (error instanceof ImagorConfigError) {
+            throw new TRPCError({
+              code: "PRECONDITION_FAILED",
+              message: error.message,
+            });
+          }
+          throw error;
+        }
       }),
   },
 

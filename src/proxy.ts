@@ -84,11 +84,12 @@ export const config = {
      * - api (API routes)
      * - _next/static (static files)
      * - _next/image (image optimization files)
+     * - images (imagor image proxy)
      * - favicon (favicon files)
      * - themes (theme assets)
      * - auth (authentication routes)
      * - sitemap.xml and robots.txt (SEO files)
      */
-    "/((?!api|_next/static|_next/image|favicon|themes|auth|sitemap.xml|robots.txt).*)",
+    "/((?!api|_next/static|_next/image|images|favicon|themes|auth|sitemap.xml|robots.txt).*)",
   ],
 };

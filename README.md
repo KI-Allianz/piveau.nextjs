@@ -76,6 +76,12 @@ NEXT_PUBLIC_DEFAULT_THEME=hammerhai # The default theme to use, if switching is 
 
 # Needs to be keycloak token of api user
 API_KEYS="key1,key2" # Comma separated list of valid API keys for accessing protected routes.
+
+# Imagor image proxy (server-side only; never expose the secret to the browser)
+IMAGOR_SECRET=<same secret as the imagor service>
+IMAGOR_SIGNER_TYPE=sha256
+IMAGOR_SIGNER_TRUNCATE= # Empty unless imagor sets IMAGOR_SIGNER_TRUNCATE
+IMAGOR_INTERNAL_URL="http://localhost:8001" # Local development only
 ```
 
 Run the following command to generate a secret for `AUTH_SECRET`:
