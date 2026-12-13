@@ -96,6 +96,16 @@
     @apply hidden;
 }
 
+.snippet img {
+    @apply my-2 max-w-full rounded-md;
+    height: auto;
+}
+
+.html-snippet img {
+    @apply max-w-full rounded-md;
+    height: auto;
+}
+
 .rich-text-editor .ProseMirror {
     @apply min-h-32 px-3 py-2 text-sm outline-none;
 }
