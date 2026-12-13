@@ -20,6 +20,8 @@ cypress-tests:
     CYPRESS_CACHE_FOLDER: "$CI_PROJECT_DIR/cache/Cypress"
     AUTH_DISABLED: "true"
     NEXT_PUBLIC_AUTH_DISABLED: "true"
+    IMAGOR_SECRET: "cypress-test-secret"
+    IMAGOR_SIGNER_TYPE: "sha256"
     DOMAIN: "http://localhost:3000"
     SEARCH_HUB_URL: "https://ki-daten.hlrs.de/hub/search/"
     REPO_HUB_URL: "https://ki-daten.hlrs.de/hub/repo/"
