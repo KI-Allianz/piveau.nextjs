@@ -1,5 +1,7 @@
 import {
   collectPastedImageSources,
+  looksLikeHtml,
+  prepareRichTextHtml,
   rewritePastedImages,
   sanitizePastedHtml,
 } from "../src/lib/imagor/paste";
@@ -89,6 +91,73 @@ describe("imagor paste rewriting", () => {
     expect(sanitized).to.contain('src="/api/uploader/download/id/file.png"');
     expect(sanitized).to.not.contain("external.jpg");
     expect(sanitized).not.to.contain("srcset");
+  });
+});
+
+describe("prepareRichTextHtml", () => {
+  const signer = async (sources: string[]) =>
+    sources.map((source) => ({
+      source,
+      url: source.includes("missing") ? null : "/images/sig/image",
+    }));
+
+  it("drops failed images by default and reports the count", async () => {
+    const prepared = await prepareRichTextHtml(
+      `
+        <p>Intro</p>
+        <img src="https://cdn.example.org/good.jpg">
+        <img src="https://cdn.example.org/missing.jpg">
+      `,
+      signer,
+    );
+
+    expect(prepared.failed).to.equal(1);
+    expect(prepared.skipped).to.equal(0);
+    expect(prepared.html).to.contain("cdn.example.org/good.jpg");
+    expect(prepared.html).to.contain('src="/images/sig/image"');
+    expect(prepared.html).not.to.contain("missing.jpg");
+  });
+
+  it("can keep failed images for raw HTML editing", async () => {
+    const prepared = await prepareRichTextHtml(
+      `<img src="https://cdn.example.org/missing.jpg">`,
+      signer,
+      { dropUnsigned: false },
+    );
+
+    expect(prepared.failed).to.equal(1);
+    expect(prepared.html).to.contain("missing.jpg");
+    expect(prepared.html).to.contain("<img");
+  });
+
+  it("reports images over the per-paste limit", async () => {
+    const prepared = await prepareRichTextHtml(
+      `
+        <img src="https://cdn.example.org/one.jpg">
+        <img src="https://cdn.example.org/two.jpg">
+      `,
+      signer,
+      { maxImages: 1 },
+    );
+
+    expect(prepared.failed).to.equal(1);
+    expect(prepared.skipped).to.equal(1);
+  });
+});
+
+describe("looksLikeHtml", () => {
+  it("recognises HTML fragments and images", () => {
+    expect(looksLikeHtml("<div><p>Hello</p></div>")).to.equal(true);
+    expect(looksLikeHtml("<p>Hello</p>")).to.equal(true);
+    expect(looksLikeHtml('<img src="https://example.org/a.jpg">')).to.equal(
+      true,
+    );
+  });
+
+  it("leaves plain text and bare tags alone", () => {
+    expect(looksLikeHtml("Hello world")).to.equal(false);
+    expect(looksLikeHtml("<div>")).to.equal(false);
+    expect(looksLikeHtml("a < b and c > d")).to.equal(false);
   });
 });
 
