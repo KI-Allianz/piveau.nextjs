@@ -19,6 +19,41 @@ const LAZY_SRC_ATTRS = [
 
 const LAZY_SRCSET_ATTRS = ["data-srcset", "data-lazy-srcset"];
 
+/** Keep in sync with the zod limit on imagor.signImages. */
+export const MAX_PASTE_IMAGES = 50;
+
+export interface RewritePastedImagesOptions {
+  /**
+   * Remove images whose source is not in the signed map. Defaults to true.
+   * Raw HTML editing passes false so failed images stay visible for fixing.
+   */
+  dropUnsigned?: boolean;
+}
+
+export interface SignImageSourceResult {
+  source: string;
+  url: string | null;
+  error?: string;
+}
+
+export type SignImageSources = (
+  sources: string[],
+) => Promise<SignImageSourceResult[]>;
+
+export interface PrepareRichTextHtmlOptions {
+  dropUnsigned?: boolean;
+  maxImages?: number;
+}
+
+export interface PreparedRichTextHtml {
+  html: string;
+  /** Images that could not be signed, including images over the limit. */
+  failed: number;
+  /** Images left out because the paste exceeded the image limit. */
+  skipped: number;
+}
+
+
 function getDocumentBase(doc: Document): string | undefined {
   const href = doc.querySelector("base[href]")?.getAttribute("href")?.trim();
   if (!href) return undefined;
@@ -141,7 +176,9 @@ export function collectPastedImageSources(html: string): string[] {
 export function rewritePastedImages(
   html: string,
   signedUrls: ReadonlyMap<string, string>,
+  options: RewritePastedImagesOptions = {},
 ): string {
+  const dropUnsigned = options.dropUnsigned ?? true;
   const doc = parseHtml(html);
   const base = getDocumentBase(doc);
 
@@ -156,6 +193,7 @@ export function rewritePastedImages(
     }
 
     if (!source || !signed) {
+      if (!dropUnsigned) continue;
       image.remove();
       continue;
     }
@@ -187,4 +225,65 @@ export function rewritePastedImages(
 
 export function sanitizePastedHtml(html: string): string {
   return sanitizeHtml(html);
+}
+
+/**
+ * A conservative test for plain-text clipboard content that is actually an
+ * HTML fragment. Bare code-like tags stay text; full fragments and images are
+ * treated as HTML.
+ */
+export function looksLikeHtml(value: string): boolean {
+  const text = value.trim();
+  if (!text) return false;
+  if (/<img\b/i.test(text)) return true;
+
+  const hasBlock = /<(?:p|div|h[1-6]|ul|ol|table|thead|tbody|tr|td|th|blockquote|pre)\b[^>]*>/i.test(
+    text,
+  );
+  const hasClosingBlock = /<\/(?:p|div|h[1-6]|ul|ol|table|blockquote|pre)\s*>/i.test(
+    text,
+  );
+
+  return hasBlock && hasClosingBlock;
+}
+
+/**
+ * Shared paste/raw-HTML preparation: resolve image URLs, sign them, rewrite
+ * the fragment and sanitize it.
+ */
+export async function prepareRichTextHtml(
+  html: string,
+  signSources: SignImageSources,
+  options: PrepareRichTextHtmlOptions = {},
+): Promise<PreparedRichTextHtml> {
+  const sources = collectPastedImageSources(html);
+  const maxImages = options.maxImages ?? MAX_PASTE_IMAGES;
+  const selected = sources.slice(0, maxImages);
+  const skipped = Math.max(0, sources.length - selected.length);
+
+  const signed = new Map<string, string>();
+  let failed = skipped;
+
+  if (selected.length > 0) {
+    const results = await signSources(selected);
+    const bySource = new Map(
+      results.map((result) => [result.source, result] as const),
+    );
+
+    for (const source of selected) {
+      const result = bySource.get(source);
+      if (result?.url) signed.set(source, result.url);
+      else failed += 1;
+    }
+  }
+
+  return {
+    html: sanitizePastedHtml(
+      rewritePastedImages(html, signed, {
+        dropUnsigned: options.dropUnsigned ?? true,
+      }),
+    ),
+    failed,
+    skipped,
+  };
 }

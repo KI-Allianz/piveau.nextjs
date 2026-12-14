@@ -3,7 +3,7 @@
 import { useForm, FormProvider } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertCircle, EyeOff, Globe } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { toast } from "sonner";
 
 import {
@@ -46,12 +46,37 @@ export function DatasetForm({ currentDraft, catalogueId }: DatasetFormProps) {
     ...defaultOpenSectionKeys,
   ]);
 
+  const [rawEditors, setRawEditors] = useState<Set<string>>(() => new Set());
+  const setRawEditing = useCallback((editorId: string, editing: boolean) => {
+    setRawEditors((previous) => {
+      if (previous.has(editorId) === editing) return previous;
+
+      const next = new Set(previous);
+      if (editing) next.add(editorId);
+      else next.delete(editorId);
+      return next;
+    });
+  }, []);
+  const isRawEditing = rawEditors.size > 0;
+  const editorContextValue = useMemo(
+    () => ({ catalogueId, setRawEditing, isRawEditing }),
+    [catalogueId, setRawEditing, isRawEditing],
+  );
+
   const saveDraft = trpc.dataset.draft.create.useMutation();
   const setPublicationStatus = trpc.dataset.setPublicationStatus.useMutation();
   const utils = trpc.useUtils();
   const datasetId = form.watch("id");
 
   function onSubmit(data: DatasetFormValues) {
+    if (isRawEditing) {
+      toast.error("Finish raw HTML editing first", {
+        description:
+          "Switch the HTML toggle back to Visual in the description editor to apply the HTML and enable saving.",
+      });
+      return;
+    }
+
     const jsonLd = generateDatasetJsonLd(data);
     console.log("Draft Payload:", data);
     console.log("JSON-LD Output:", jsonLd);
@@ -78,6 +103,14 @@ export function DatasetForm({ currentDraft, catalogueId }: DatasetFormProps) {
   }
 
   function onPublish(data: DatasetFormValues) {
+    if (isRawEditing) {
+      toast.error("Finish raw HTML editing first", {
+        description:
+          "Switch the HTML toggle back to Visual in the description editor to apply the HTML and enable publishing.",
+      });
+      return;
+    }
+
     const jsonLd = generateDatasetJsonLd(data);
 
     setPublicationStatus.mutate(
@@ -148,7 +181,7 @@ export function DatasetForm({ currentDraft, catalogueId }: DatasetFormProps) {
   }
 
   return (
-    <EditorContext.Provider value={{ catalogueId }}>
+    <EditorContext.Provider value={editorContextValue}>
       <FormProvider {...form}>
         <Card className="max-w-3xl mx-auto my-8">
           <CardHeader>
@@ -226,12 +259,49 @@ export function DatasetForm({ currentDraft, catalogueId }: DatasetFormProps) {
                 </div>
               )}
 
+              {isRawEditing && (
+                <div
+                  id="raw-html-save-notice"
+                  role="alert"
+                  className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-100"
+                >
+                  <div className="flex items-start gap-3">
+                    <AlertCircle className="mt-0.5 size-4 shrink-0" />
+                    <div className="space-y-1">
+                      <p className="font-medium">
+                        Saving is disabled while raw HTML is open
+                      </p>
+                      <p>
+                        Switch the{" "}
+                        <span className="font-semibold">HTML</span> toggle back
+                        to{" "}
+                        <span className="font-semibold">Visual</span> in the
+                        description editor to apply the HTML, or use{" "}
+                        <span className="font-semibold">
+                          Discard raw changes
+                        </span>{" "}
+                        in the raw HTML banner to keep the last applied
+                        version. If more than one language tab is in raw mode,
+                        close each one.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               <div className="flex flex-wrap justify-end gap-4">
                 <Button
                   type="button"
                   variant="outline"
                   disabled={
-                    saveDraft.isPending || setPublicationStatus.isPending
+                    isRawEditing ||
+                    saveDraft.isPending ||
+                    setPublicationStatus.isPending
+                  }
+                  title={
+                    isRawEditing
+                      ? "Switch the description's HTML toggle back to Visual before resetting."
+                      : undefined
                   }
                   onClick={() => form.reset()}
                 >
@@ -242,8 +312,14 @@ export function DatasetForm({ currentDraft, catalogueId }: DatasetFormProps) {
                   variant="outline"
                   disabled={
                     !datasetId ||
+                    isRawEditing ||
                     saveDraft.isPending ||
                     setPublicationStatus.isPending
+                  }
+                  title={
+                    isRawEditing
+                      ? "Switch the description's HTML toggle back to Visual before changing publication status."
+                      : undefined
                   }
                   onClick={handleUnpublish}
                 >
@@ -257,7 +333,17 @@ export function DatasetForm({ currentDraft, catalogueId }: DatasetFormProps) {
                   type="button"
                   variant="secondary"
                   disabled={
-                    saveDraft.isPending || setPublicationStatus.isPending
+                    isRawEditing ||
+                    saveDraft.isPending ||
+                    setPublicationStatus.isPending
+                  }
+                  aria-describedby={
+                    isRawEditing ? "raw-html-save-notice" : undefined
+                  }
+                  title={
+                    isRawEditing
+                      ? "Switch the description's HTML toggle back to Visual to enable publishing."
+                      : undefined
                   }
                   onClick={form.handleSubmit(onPublish)}
                 >
@@ -270,7 +356,17 @@ export function DatasetForm({ currentDraft, catalogueId }: DatasetFormProps) {
                 <Button
                   type="submit"
                   disabled={
-                    saveDraft.isPending || setPublicationStatus.isPending
+                    isRawEditing ||
+                    saveDraft.isPending ||
+                    setPublicationStatus.isPending
+                  }
+                  aria-describedby={
+                    isRawEditing ? "raw-html-save-notice" : undefined
+                  }
+                  title={
+                    isRawEditing
+                      ? "Switch the description's HTML toggle back to Visual to enable saving."
+                      : undefined
                   }
                 >
                   {saveDraft.isPending && <Spinner />}

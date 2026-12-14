@@ -50,7 +50,7 @@ export const datasetFormSchema = z.object({
     component: "multilingual-rich-text",
     valueType: "multiLang",
     description:
-      "A brief summary of the dataset. Supports rich text and HTML. Images pasted with the description are copied through the Data Lab image proxy.",
+      "A brief summary of the dataset. Supports rich text and HTML. Insert images with the image button or paste a description; images are copied through the Data Lab image proxy. Use the HTML switch to edit or paste raw HTML.",
     placeholder:
       "e.g. This dataset contains air quality measurements from Berlin.",
     rdfProperty: "dct:description",

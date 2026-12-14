@@ -46,7 +46,12 @@ export function MultilingualRichText({
         </TabsList>
 
         {editorLanguages.map((lang) => (
-          <TabsContent key={lang} value={lang}>
+          <TabsContent
+            key={lang}
+            value={lang}
+            forceMount
+            className="data-[state=inactive]:hidden"
+          >
             <Controller
               name={`${namePrefix}.${lang}`}
               control={control}
