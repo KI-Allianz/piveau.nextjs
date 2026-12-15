@@ -1,8 +1,9 @@
 "use client";
-
+import { Menu, ShoppingCart } from "lucide-react";
+import { useCart } from "@/hooks/useCart";
+import CartDrawer from "@/components/cart/CartDrawer";
 import Link from "next/link";
 import { useLocale } from "@/hooks/useLocale";
-import { Menu } from "lucide-react";
 import {
   Sheet,
   SheetContent,
@@ -16,7 +17,7 @@ import { fixThemeUrl, useTheme } from "@/hooks/useTheme";
 import { getClientTheme } from "@/themes/client";
 import HeaderUserSection from "./HeaderUserSection";
 import HeaderLink from "./HeaderLink";
-import { twMerge } from "cn";
+import { twMerge } from "tailwind-merge";
 import { useResponsiveNav } from "@/hooks/useResponsiveNav";
 
 const navItems = [
@@ -46,6 +47,7 @@ export default function Header() {
   const { locale } = useLocale();
   const theme = useTheme();
   const clientTheme = getClientTheme(theme.id);
+  const { cartCount, setIsDrawerOpen } = useCart();
 
   const {
     isOpen,
@@ -89,6 +91,21 @@ export default function Header() {
                 ))}
               </ul>
             </div>
+
+            <button
+              type="button"
+              onClick={() => setIsDrawerOpen(true)}
+              className="ml-4 relative flex items-center justify-center p-2 rounded-xl border border-neutral-200 dark:border-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors cursor-pointer"
+              title="View DMP Cart"
+              aria-label={`View DMP Cart (${cartCount} items)`}
+            >
+              <ShoppingCart className="w-5 h-5 text-foreground" />
+              {cartCount > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-primary text-primary-foreground text-[10px] font-bold shadow-xs">
+                  {cartCount}
+                </span>
+              )}
+            </button>
 
             <div className="items-center" hidden={!isMobile}>
               <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -140,6 +157,7 @@ export default function Header() {
           )}
         </nav>
       </div>
+      <CartDrawer />
     </header>
   );
 }

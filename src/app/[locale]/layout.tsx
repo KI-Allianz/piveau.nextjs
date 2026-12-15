@@ -13,6 +13,7 @@ import { getTheme } from "@/themes";
 import { headers } from "next/headers";
 import { ThemeProvider } from "@/hooks/useTheme";
 import { CartProvider } from "@/hooks/useCart";
+import { Toaster } from "sonner";
 
 export default async function RootLayout({
   children,
